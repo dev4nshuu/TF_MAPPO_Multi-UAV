@@ -1,0 +1,35 @@
+{
+    "method": "MATD3",
+    "num_seeds": 1,
+    "total_steps_per_seed": 256,
+    "metrics_ci95": {
+        "latency_s": {
+            "mean": 0.03519484157871574,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 0.03519484157871574,
+            "high_ci": 0.03519484157871574
+        },
+        "energy_j": {
+            "mean": 295373.0341333333,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 295373.0341333333,
+            "high_ci": 295373.0341333333
+        },
+        "completion_ratio_pct": {
+            "mean": 6.25,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 6.25,
+            "high_ci": 6.25
+        },
+        "trajectory_distance_m": {
+            "mean": 3481.6416989893737,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 3481.6416989893737,
+            "high_ci": 3481.6416989893737
+        }
+    }
+}

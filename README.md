@@ -41,7 +41,7 @@ subject to constraints on UAV CPU capacity, task deadlines, reserve energy, trus
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                     IoT Devices (N devices)                 │
-│        Gauss-Markov mobility · variable task workloads      │
+│        Static ground devices · variable task workloads      │
 └────────────────────┬────────────────────────────────────────┘
                      │  Uplink (A2G Channel, Elevation-dependent LoS)
                      ▼

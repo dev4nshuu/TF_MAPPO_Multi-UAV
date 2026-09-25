@@ -187,7 +187,7 @@ class MATD3Agent:
     # Action selection
     # ----------------------------------------------------------
     @torch.inference_mode()
-    def get_actions(self, obs_all, state, num_active=None):
+    def get_actions(self, obs_all, state, num_active=None, **kwargs):
         n_active  = num_active or self.n_agents
         actions   = np.zeros((self.n_agents, self.action_dim), dtype=np.float32)
         log_probs = np.zeros(self.n_agents, dtype=np.float32)
@@ -204,7 +204,7 @@ class MATD3Agent:
         return actions, log_probs, values
 
     @torch.inference_mode()
-    def get_values(self, state):
+    def get_values(self, state, **kwargs):
         return np.zeros(self.n_agents, dtype=np.float32)
 
     # ----------------------------------------------------------

@@ -106,7 +106,8 @@ def train_single_seed(args, seed, method="MAPPO"):
         buffer.reset()
 
         # Logging & Checkpointing
-        if global_step % _cfg.LOG_INTERVAL < _cfg.MAPPO_ROLLOUT_LENGTH:
+        log_interval = _cfg.MAPPO_ROLLOUT_LENGTH if args.total_steps <= 20000 else _cfg.LOG_INTERVAL
+        if (global_step % log_interval < _cfg.MAPPO_ROLLOUT_LENGTH) or (global_step >= args.total_steps):
             summary = tracker.get_episode_summary()
             mean_ep_reward = update_info.get('actor_loss', 0.0)
             elapsed = time.time() - start_time

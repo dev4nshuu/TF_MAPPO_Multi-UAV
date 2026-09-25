@@ -72,18 +72,19 @@ U2U_CONTROL_PKT_SIZE   = 1e5     # Size of control info exchanged (bits)
 IOT_CPU_FREQUENCY      = 0.5e9   # IoT local CPU frequency (Hz)
 EFFECTIVE_CAPACITANCE  = 1e-28   # Switched capacitance coefficient kappa_m
 
-TASK_DATA_SIZE_RANGE   = (0.5e6, 5e6)  # Task data size range (bits)
-TASK_DATA_SIZE         = 2.75e6
-TASK_CPU_CYCLES_RANGE  = (0.1e9, 1e9)  # Required CPU cycles per task
-TASK_DEADLINE_RANGE    = (0.2, 2.0)    # Task deadline range (seconds)
-TASK_GENERATION_PROB   = 0.7           # Task generation probability per slot
+TASK_DATA_SIZE_RANGE   = (0.2e6, 1.5e6)  # Task data size range (bits: 200 kb - 1.5 Mb)
+TASK_DATA_SIZE         = 0.85e6
+TASK_CPU_CYCLES_RANGE  = (0.05e9, 0.35e9)  # Required CPU cycles per task (50M-350M cycles)
+TASK_DEADLINE_RANGE    = (1.0, 3.5)    # Task deadline range (seconds)
+TASK_GENERATION_PROB   = 0.35          # Task generation probability per slot
 
 # ============================================================
 # 5. TRUST & FAULT MODEL
 # ============================================================
 CERTIFICATE_DURATION   = 400     # Certificate duration (slots)
 FAULT_PROBABILITY      = 0.002   # Per-slot UAV operational fault probability
-MIN_BATTERY_RESERVE    = 50.0    # Reserve energy threshold (Joules)
+BATTERY_CAPACITY       = 300_000.0  # Total battery energy capacity (Joules, ~83.3 Wh)
+MIN_BATTERY_RESERVE    = 500.0   # Reserve energy threshold (Joules)
 MAX_SERVICE_RADIUS     = 600.0   # Maximum UAV service coverage radius (m)
 
 # ============================================================

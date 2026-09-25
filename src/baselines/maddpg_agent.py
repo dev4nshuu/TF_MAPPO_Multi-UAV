@@ -183,7 +183,7 @@ class MADDPGAgent:
     # Action selection
     # ----------------------------------------------------------
     @torch.inference_mode()
-    def get_actions(self, obs_all, state, num_active=None):
+    def get_actions(self, obs_all, state, num_active=None, **kwargs):
         """
         Returns deterministic actions + Gaussian exploration noise.
         log_probs and values are zeros (MADDPG is off-policy / Q-based).
@@ -210,7 +210,7 @@ class MADDPGAgent:
         return actions, log_probs, values
 
     @torch.inference_mode()
-    def get_values(self, state):
+    def get_values(self, state, **kwargs):
         """MADDPG uses Q not V; return zeros for API compatibility."""
         return np.zeros(self.n_agents, dtype=np.float32)
 

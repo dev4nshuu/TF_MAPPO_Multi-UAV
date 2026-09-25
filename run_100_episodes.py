@@ -124,7 +124,7 @@ def run_100_episodes(num_episodes=100, max_steps_per_episode=500, device='cpu'):
             ep_eligibility_sum += eligibility_ratio
 
             ep_tasks_completed += info.get('completed_tasks', 0)
-            ep_tasks_generated += max(info.get('completed_tasks', 0) + info.get('deadline_violations', 0), 1)
+            ep_tasks_generated += info.get('tasks_generated', max(info.get('completed_tasks', 0) + info.get('deadline_violations', 0), 1))
 
             obs, state = next_obs, next_state
 
@@ -224,4 +224,10 @@ def run_100_episodes(num_episodes=100, max_steps_per_episode=500, device='cpu'):
 
 
 if __name__ == "__main__":
-    run_100_episodes(100, max_steps_per_episode=500)
+    import argparse
+    parser = argparse.ArgumentParser(description="Run evaluation episodes for IEEE IoT-J Paper")
+    parser.add_argument("--episodes", type=int, default=100, help="Number of evaluation episodes (default: 100)")
+    parser.add_argument("--steps", type=int, default=500, help="Max slots per episode (default: 500)")
+    parser.add_argument("--device", type=str, default="cpu", help="Compute device (default: cpu)")
+    args = parser.parse_args()
+    run_100_episodes(num_episodes=args.episodes, max_steps_per_episode=args.steps, device=args.device)

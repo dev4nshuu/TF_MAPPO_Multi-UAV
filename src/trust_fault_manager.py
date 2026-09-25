@@ -99,6 +99,10 @@ class TrustFaultManager:
         and overall eligibility e_m(t) at each time slot (Eq. 27–29).
         """
         for m in range(self.n_uavs):
+            # Proactive certificate renewal before expiration
+            if current_slot >= self.certificates[m].t_exp - 30:
+                self.renew_uav_certificate(m, current_slot)
+
             # 1. Update authentication trust tau_m(t) via certificate verification
             self.tau[m] = self.certificates[m].verify(current_slot)
             if self.tau[m] == 0:
@@ -110,6 +114,10 @@ class TrustFaultManager:
                     self.failures_triggered += 1
                     self.fault_start_slots[m] = current_slot
                 self.phi[m] = 0  # Energy depletion fault
+            elif self.phi[m] == 0 and uav_batteries[m] >= min_battery_res:
+                # Transient hardware fault recovery after 10 time slots
+                if current_slot - self.fault_start_slots[m] >= 10:
+                    self.recover_uav_fault(m, current_slot)
             elif self.phi[m] == 1 and self.rng.uniform() < self.fault_prob:
                 self.failures_triggered += 1
                 self.fault_start_slots[m] = current_slot

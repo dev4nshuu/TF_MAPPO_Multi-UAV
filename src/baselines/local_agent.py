@@ -61,7 +61,7 @@ class LocalExecutionAgent:
     # ----------------------------------------------------------
     # Action selection
     # ----------------------------------------------------------
-    def get_actions(self, obs_all, state, num_active=None):
+    def get_actions(self, obs_all, state, num_active=None, **kwargs):
         """
         Return all-(-1) actions for every active agent.
         Environment maps these to local compute for every IoT device.
@@ -74,7 +74,7 @@ class LocalExecutionAgent:
             actions[i] = self._local_action
         return actions, log_probs, values
 
-    def get_values(self, state):
+    def get_values(self, state, **kwargs):
         return np.zeros(self.n_agents, dtype=np.float32)
 
     # ----------------------------------------------------------

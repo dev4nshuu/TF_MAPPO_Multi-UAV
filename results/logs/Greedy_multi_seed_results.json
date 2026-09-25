@@ -1,0 +1,35 @@
+{
+    "method": "Greedy",
+    "num_seeds": 1,
+    "total_steps_per_seed": 256,
+    "metrics_ci95": {
+        "latency_s": {
+            "mean": 0.030433906507911092,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 0.030433906507911092,
+            "high_ci": 0.030433906507911092
+        },
+        "energy_j": {
+            "mean": 295373.0341333333,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 295373.0341333333,
+            "high_ci": 295373.0341333333
+        },
+        "completion_ratio_pct": {
+            "mean": 3.5416666666666665,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 3.5416666666666665,
+            "high_ci": 3.5416666666666665
+        },
+        "trajectory_distance_m": {
+            "mean": 0.0,
+            "std": 0.0,
+            "ci95": 0.0,
+            "low_ci": 0.0,
+            "high_ci": 0.0
+        }
+    }
+}

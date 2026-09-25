@@ -901,6 +901,10 @@ def plot_P8(step=None, output_dir=None,
                           mfc=WIND_COLOR, label=f"Wind: {_compass} {_wind_dir:.0f}°")
         )
 
+    if len(jam_pos) == 0 or jam_r <= 0:
+        iot_h = [h for h in iot_h if "jammed" not in h.get_label().lower()]
+        infra_h = [h for h in infra_h if "jammer" not in h.get_label().lower()]
+
     handles = uav_h + iot_h + infra_h + coord_h
     save_legend(handles, os.path.join(out, f'P8_trajectory_legend{suffix}'), ncol=5)
 
@@ -1139,9 +1143,9 @@ def env_only_mode(args):
     n_iot  = args.iot  or rng.randint(80, 151)
     n_uavs = int(np.clip(n_uavs, 3, 8))
     R      = rng.randint(400, 601)
-    n_jam  = rng.randint(1, 4)
+    n_jam  = 0
 
-    print(f"  Env-only: {n_uavs} UAVs, {n_iot} IoT, R={R}m, {n_jam} jammers")
+    print(f"  Env-only: {n_uavs} UAVs, {n_iot} IoT (static), R={R}m, 0 jammers")
 
     profiles = [UAV_PROFILES[i % len(UAV_PROFILES)] for i in range(n_uavs)]
 
@@ -1152,7 +1156,7 @@ def env_only_mode(args):
         r = R * rng.uniform(0.20, 0.72)
         uav_pos[i] = [r * np.cos(a), r * np.sin(a), profiles[i]["altitude"]]
 
-    # ── IoT devices: clustered + scattered mix ────────────────────────────────
+    # ── IoT devices: clustered + scattered mix (Static Ground Devices) ────────
     iot_pos = np.zeros((n_iot, 2))
     n_clustered = int(n_iot * 0.70)
     cluster_centres = [np.array([R * 0.40 * np.cos(2*np.pi*k/n_uavs),
@@ -1169,21 +1173,15 @@ def env_only_mode(args):
         r = R * np.sqrt(rng.uniform(0.0, 0.92))
         iot_pos[i] = [r*np.cos(a), r*np.sin(a)]
 
-    # ── Jammers ───────────────────────────────────────────────────────────────
-    jam_r     = rng.uniform(80, 150)
-    r_max_jam = max(R * 0.65, R - jam_r)
-    jam_angles = rng.uniform(0, 2*np.pi, n_jam)
-    jam_radii  = R*0.20 + rng.uniform(0, 1, n_jam) * (r_max_jam - R*0.20)
-    jam_pos_arr = np.column_stack([jam_radii*np.cos(jam_angles),
-                                   jam_radii*np.sin(jam_angles)])
+    # ── Jammers (disabled per TF-MAPPO model) ──────────────────────────────────
+    jam_r       = 0.0
+    jam_pos_arr = np.zeros((0, 2), dtype=np.float32)
 
-    # ── IoT Gauss-Markov mobility state ───────────────────────────────────────
-    iot_speed        = rng.uniform(IOT_SPEED_MIN, IOT_SPEED_MAX, n_iot)
-    iot_heading      = rng.uniform(0, 2*np.pi, n_iot)
-    iot_mean_speed   = np.clip(
-        (IOT_SPEED_MIN + IOT_SPEED_MAX)/2 + rng.randn(n_iot)*0.5,
-        IOT_SPEED_MIN, IOT_SPEED_MAX)
-    iot_mean_heading = rng.uniform(0, 2*np.pi, n_iot)
+    # ── Static IoT Devices (No mobility per TA advice) ─────────────────────────
+    iot_speed        = np.zeros(n_iot)
+    iot_heading      = np.zeros(n_iot)
+    iot_mean_speed   = np.zeros(n_iot)
+    iot_mean_heading = np.zeros(n_iot)
 
     # ── Initial cluster assignment (proximity) ────────────────────────────────
     init_dev_clust = np.array([
@@ -1349,27 +1347,7 @@ def env_only_mode(args):
 
         trajs_all[t + 1] = uav_pos.copy()
 
-        # ── IoT Gauss-Markov mobility ─────────────────────────────────────────
-        for ii in range(n_iot):
-            new_x = iot_pos[ii, 0] + iot_speed[ii] * np.cos(iot_heading[ii])
-            new_y = iot_pos[ii, 1] + iot_speed[ii] * np.sin(iot_heading[ii])
-            rr = np.hypot(new_x, new_y)
-            if rr > R * 0.90:
-                oa = np.arctan2(new_y, new_x)
-                iot_heading[ii] = oa + np.pi - (iot_heading[ii] - oa)
-                s = R * 0.90 / rr
-                new_x *= s;  new_y *= s
-            iot_pos[ii] = [new_x, new_y]
-            xi_v  = rng.randn() * GM_SIGMA_V
-            xi_th = rng.randn() * GM_SIGMA_THETA
-            iot_speed[ii] = float(np.clip(
-                GM_RHO_V * iot_speed[ii] + (1-GM_RHO_V)*iot_mean_speed[ii]
-                + np.sqrt(max(1-GM_RHO_V**2, 0)) * xi_v,
-                IOT_SPEED_MIN, IOT_SPEED_MAX))
-            iot_heading[ii] = float((
-                GM_RHO_THETA * iot_heading[ii]
-                + (1-GM_RHO_THETA)*iot_mean_heading[ii]
-                + np.sqrt(max(1-GM_RHO_THETA**2, 0)) * xi_th) % (2*np.pi))
+        # ── Static IoT Devices (No mobility per TA advice) ─────────────────────
         iot_trajs_all[t + 1] = iot_pos.copy()
 
     # ── Build save dict (3D trajectory: x, y, altitude) ──────────────────────

@@ -55,7 +55,7 @@ class IoTDevice:
                 'data_size': data_size,
                 'cpu_cycles': cpu_cycles,
                 'deadline': deadline,
-                'workload': data_size * cpu_cycles,
+                'workload': cpu_cycles,
                 'generated_slot': 0
             }
         else:
@@ -76,7 +76,7 @@ class UAV:
         self.bandwidth = profile['bandwidth']
         self.altitude = profile['altitude']
         self.max_displacement = profile['max_displacement']
-        self.battery = 10000.0  # Joules
+        self.battery = BATTERY_CAPACITY  # Joules
         self.queue_backlog = 0.0  # CPU cycles
         self.total_energy = 0.0
         self.assigned_cluster = -1
@@ -86,7 +86,7 @@ class UAV:
             self.position = np.array(initial_pos, dtype=float)
         else:
             self.position = self.initial_position.copy()
-        self.battery = 10000.0
+        self.battery = BATTERY_CAPACITY
         self.queue_backlog = 0.0
         self.total_energy = 0.0
         self.assigned_cluster = -1
@@ -129,6 +129,8 @@ class MultiUAVMECEnv:
             UAV(uav_id=m, position=init_positions[m], profile=UAV_PROFILES[m % len(UAV_PROFILES)])
             for m in range(num_uavs)
         ]
+        for m, uav in enumerate(self.uavs):
+            uav.assigned_cluster = m % self.num_clusters
 
         # Dimension specifications for RL agent
         self.agent_action_dim = 5  # dx, dy, allocated_cpu, cluster_assoc, offloading_ratio
@@ -152,6 +154,7 @@ class MultiUAVMECEnv:
 
         for m, uav in enumerate(self.uavs):
             uav.reset(initial_pos=init_positions[m])
+            uav.assigned_cluster = m % self.num_clusters
 
 
         return self._get_obs_and_state()
@@ -177,7 +180,7 @@ class MultiUAVMECEnv:
                 uav.position[0] / AREA_RADIUS,
                 uav.position[1] / AREA_RADIUS,
                 uav.position[2] / UAV_ALT_MAX,
-                uav.battery / 10000.0,
+                uav.battery / BATTERY_CAPACITY,
                 uav.queue_backlog / 1e10,
                 uav.cpu_freq / 3.5e9,
                 float(uav.assigned_cluster) / max(self.num_clusters, 1),
@@ -197,78 +200,117 @@ class MultiUAVMECEnv:
         Execute environment step under action-masked decisions.
         """
         self.current_slot += 1
-        actions = np.array(actions, dtype=float)
-
-        # 1. Update UAV Trajectories
+        actions = np.array(actions, dtype=float)        # 1. Update UAV Trajectories
+        uav_velocities = []
         for m, uav in enumerate(self.uavs):
             if self.trust_manager.eligibility[m] == 1:
                 dx = np.clip(actions[m, 0], -1.0, 1.0) * uav.max_displacement
                 dy = np.clip(actions[m, 1], -1.0, 1.0) * uav.max_displacement
                 uav.position[0] = np.clip(uav.position[0] + dx, -AREA_RADIUS, AREA_RADIUS)
                 uav.position[1] = np.clip(uav.position[1] + dy, -AREA_RADIUS, AREA_RADIUS)
-                uav.assigned_cluster = int(np.clip(actions[m, 3], 0, self.num_clusters - 1))
+                cluster_norm = (actions[m, 3] + 1.0) / 2.0
+                uav.assigned_cluster = int(np.clip(np.floor(cluster_norm * self.num_clusters), 0, self.num_clusters - 1))
+                dist = float(np.hypot(dx, dy))
+                uav_velocities.append(dist / SLOT_DURATION)
+            else:
+                uav_velocities.append(0.0)
 
         # 2. Task Offloading & Queue Processing
         completed_tasks = 0
         total_latency = 0.0
         deadline_violations = 0
+        tasks_generated = 0
+        incoming_workloads = [0.0 for _ in range(self.num_uavs)]
 
         for dev in self.devices:
             dev.served_this_slot = False
             task = dev.current_task
-            if task is None:
-                continue
 
-            # Identify serving UAV based on assigned cluster
-            c_id = dev.cluster_id
-            serving_uavs = [m for m, u in enumerate(self.uavs) if u.assigned_cluster == c_id and self.trust_manager.eligibility[m] == 1]
+            if task is not None:
+                tasks_generated += 1
 
-            if len(serving_uavs) > 0:
-                target_uav_idx = serving_uavs[0]
-                uav = self.uavs[target_uav_idx]
+                # Identify serving UAV based on assigned cluster
+                c_id = dev.cluster_id
+                serving_uavs = [m for m, u in enumerate(self.uavs) if u.assigned_cluster == c_id and self.trust_manager.eligibility[m] == 1]
+                if len(serving_uavs) > 1:
+                    serving_uavs.sort(key=lambda m: (self.uavs[m].queue_backlog + incoming_workloads[m]))
+                elif len(serving_uavs) == 0:
+                    # Adaptive offloading fallback: find nearest eligible UAV within MAX_SERVICE_RADIUS
+                    eligible_uavs = [m for m in range(self.num_uavs) if self.trust_manager.eligibility[m] == 1]
+                    if len(eligible_uavs) > 0:
+                        dists = [np.linalg.norm(dev.position[:2] - self.uavs[m].position[:2]) for m in eligible_uavs]
+                        min_idx = int(np.argmin(dists))
+                        if dists[min_idx] <= MAX_SERVICE_RADIUS:
+                            serving_uavs = [eligible_uavs[min_idx]]
 
-                # A2G Uplink Delay T_{i,m}^{up}(t)
-                t_up = self.channel_model.compute_uploading_delay(
-                    task['data_size'], dev.position, uav.position, dev.tx_power, uav.bandwidth / 10.0
-                )
+                candidate_uavs = []
+                for m in serving_uavs:
+                    u = self.uavs[m]
+                    cpu_ratio = float(np.clip(0.2 + 0.8 * ((actions[m, 2] + 1.0) / 2.0), 0.2, 1.0))
+                    alloc_f = u.cpu_freq * cpu_ratio
+                    est_que = (u.queue_backlog + incoming_workloads[m]) / max(alloc_f, 1e6)
+                    est_exe = task['workload'] / max(alloc_f, 1e6)
+                    if est_que + est_exe <= task['deadline'] * 0.95:
+                        candidate_uavs.append(m)
 
-                # CPU Execution Delay T_{i,m}^{exe}(t)
-                allocated_cpu = uav.cpu_freq * float(np.clip(actions[target_uav_idx, 2], 0.1, 1.0))
-                t_exe = task['workload'] / max(allocated_cpu, 1e6)
+                if len(candidate_uavs) > 0:
+                    target_uav_idx = candidate_uavs[0]
+                    uav = self.uavs[target_uav_idx]
 
-                # Queueing Delay T_m^{que}(t)
-                t_que = uav.queue_backlog / max(uav.cpu_freq, 1e6)
-                uav.queue_backlog = max(0.0, uav.queue_backlog - uav.cpu_freq * SLOT_DURATION) + task['workload']
+                    # A2G Uplink Delay T_{i,m}^{up}(t)
+                    t_up = self.channel_model.compute_uploading_delay(
+                        task['data_size'], dev.position, uav.position, dev.tx_power, uav.bandwidth / 10.0
+                    )
 
-                # Total Latency T_{i,m}^{tot}(t)
-                t_tot = t_up + t_que + t_exe
-                dev.latency = t_tot
-                total_latency += t_tot
+                    # CPU Execution Delay T_{i,m}^{exe}(t)
+                    cpu_ratio = float(np.clip(0.2 + 0.8 * ((actions[target_uav_idx, 2] + 1.0) / 2.0), 0.2, 1.0))
+                    allocated_cpu = uav.cpu_freq * cpu_ratio
+                    t_exe = task['workload'] / max(allocated_cpu, 1e6)
 
-                if t_tot <= task['deadline']:
-                    completed_tasks += 1
-                    dev.served_this_slot = True
+                    # Queueing Delay T_m^{que}(t)
+                    current_queue = uav.queue_backlog + incoming_workloads[target_uav_idx]
+                    t_que = current_queue / max(allocated_cpu, 1e6)
+                    incoming_workloads[target_uav_idx] += task['workload']
+
+                    # Total Latency T_{i,m}^{tot}(t)
+                    t_tot = t_up + t_que + t_exe
+                    dev.latency = t_tot
+                    total_latency += t_tot
+
+                    if t_tot <= task['deadline']:
+                        completed_tasks += 1
+                        dev.served_this_slot = True
+                    else:
+                        deadline_violations += 1
                 else:
-                    deadline_violations += 1
-            else:
-                # Fallback to local computation
-                t_local = task['workload'] / dev.cpu_freq
-                dev.latency = t_local
-                total_latency += t_local
-                if t_local > task['deadline']:
-                    deadline_violations += 1
+                    # Fallback to local computation
+                    t_local = task['workload'] / dev.cpu_freq
+                    dev.latency = t_local
+                    total_latency += t_local
+                    if t_local <= task['deadline']:
+                        completed_tasks += 1
+                        dev.served_this_slot = True
+                    else:
+                        deadline_violations += 1
+
+                dev.current_task = None
 
             # Generate task for next slot
             dev.generate_task(self.rng)
 
-        # 3. Compute UAV Energy Expenditure (Propulsion + Computation + U2U)
+        # 3. UAV Queue Drainage & Energy Expenditure (Propulsion + Computation + U2U)
         total_fleet_energy = 0.0
         for m, uav in enumerate(self.uavs):
+            cpu_ratio = float(np.clip(0.2 + 0.8 * ((actions[m, 2] + 1.0) / 2.0), 0.2, 1.0))
+            allocated_cpu = uav.cpu_freq * cpu_ratio
+            processed_cycles = allocated_cpu * SLOT_DURATION
+            uav.queue_backlog = max(0.0, uav.queue_backlog + incoming_workloads[m] - processed_cycles)
+
             # Rotary-wing propulsion power (Eq. 24)
-            v_m = uav.max_displacement / SLOT_DURATION
+            v_m = uav_velocities[m]
             p_fly = P1_BLADE + P2_INDUCED * (1.0 + 3.0 * (v_m**2) / (ROTOR_TIP_SPEED**2))
             e_fly = p_fly * SLOT_DURATION
-            e_comp = EFFECTIVE_CAPACITANCE * (uav.cpu_freq**3) * SLOT_DURATION
+            e_comp = EFFECTIVE_CAPACITANCE * (allocated_cpu**3) * SLOT_DURATION
             e_u2u = 5.0 * SLOT_DURATION  # Coordination energy
 
             e_step = e_fly + e_comp + e_u2u
@@ -277,7 +319,8 @@ class MultiUAVMECEnv:
             total_fleet_energy += e_step
 
         # 4. Multi-Objective Reward Calculation (Problem P1)
-        r_latency = -OMEGA_T * (total_latency / max(self.num_users, 1))
+        active_tasks = max(tasks_generated, 1)
+        r_latency = -OMEGA_T * (total_latency / active_tasks)
         r_energy = -OMEGA_E * (total_fleet_energy / (self.num_uavs * 500.0))
         r_task = 0.1 * completed_tasks - 0.05 * deadline_violations
 
@@ -289,6 +332,7 @@ class MultiUAVMECEnv:
 
         info = {
             'completed_tasks': completed_tasks,
+            'tasks_generated': tasks_generated,
             'total_latency': total_latency,
             'total_energy': total_fleet_energy,
             'deadline_violations': deadline_violations,

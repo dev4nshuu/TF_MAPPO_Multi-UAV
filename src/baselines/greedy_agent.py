@@ -70,7 +70,7 @@ class GreedyOffloadingAgent:
     # ----------------------------------------------------------
     # Action selection  (rule-based, O(1))
     # ----------------------------------------------------------
-    def get_actions(self, obs_all, state, num_active=None):
+    def get_actions(self, obs_all, state, num_active=None, **kwargs):
         """
         Return identical all-zero actions for all agents.
         The environment's greedy override will resolve the actual
