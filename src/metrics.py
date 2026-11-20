@@ -41,6 +41,8 @@ class MetricTracker:
 
     def update_step(self, env, rewards, info):
         """Update metric counters for one environment timestep."""
+        self.episode_rewards.append(float(np.mean(rewards)))
+
         step_lat = info.get('total_latency', 0.0) / max(env.num_users, 1)
         self.episode_latencies.append(step_lat)
 
@@ -48,7 +50,7 @@ class MetricTracker:
         self.episode_energies.append(step_energy)
 
         self.tasks_completed += info.get('completed_tasks', 0)
-        self.tasks_generated += max(info.get('completed_tasks', 0) + info.get('deadline_violations', 0), 1)
+        self.tasks_generated += info.get('tasks_generated', max(info.get('completed_tasks', 0) + info.get('deadline_violations', 0), 1))
 
         # UAV Trajectory Distance
         curr_positions = np.array([u.position[:2].copy() for u in env.uavs])
@@ -67,13 +69,17 @@ class MetricTracker:
     def get_episode_summary(self):
         """Compute statistical episode metrics."""
         avg_lat = np.mean(self.episode_latencies) if len(self.episode_latencies) > 0 else 0.0
+        avg_eng = np.mean(self.episode_energies) if len(self.episode_energies) > 0 else 0.0
         tot_energy = np.sum(self.episode_energies) if len(self.episode_energies) > 0 else 0.0
         comp_ratio = (self.tasks_completed / max(self.tasks_generated, 1)) * 100.0
         traj_dist = np.sum(self.trajectory_distances) if len(self.trajectory_distances) > 0 else 0.0
         mean_rec_time = np.mean(self.recovery_times) if len(self.recovery_times) > 0 else 0.0
+        avg_rew = np.mean(self.episode_rewards) if len(self.episode_rewards) > 0 else 0.0
 
         return {
+            'avg_reward': float(avg_rew),
             'avg_latency': float(avg_lat),
+            'avg_energy': float(avg_eng),
             'total_energy': float(tot_energy),
             'completion_ratio_pct': float(comp_ratio),
             'trajectory_distance_m': float(traj_dist),

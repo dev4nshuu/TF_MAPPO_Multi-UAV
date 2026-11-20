@@ -62,6 +62,12 @@ def train_single_seed(args, seed, method="MAPPO"):
 
     out_dir = os.path.join(_cfg.CHECKPOINT_DIR, f"{method}_seed{seed}")
     os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(_cfg.LOG_DIR, exist_ok=True)
+
+    metrics_file = None
+    if method == "MAPPO" and seed == args.seed:
+        metrics_path = os.path.join(_cfg.LOG_DIR, "training_metrics.jsonl")
+        metrics_file = open(metrics_path, "w")
 
     global_step = 0
     episode_count = 0
@@ -88,6 +94,20 @@ def train_single_seed(args, seed, method="MAPPO"):
             # Track step metrics
             tracker.update_step(env, rewards, info)
 
+            if metrics_file is not None:
+                step_data = {
+                    'step': global_step,
+                    'reward': float(np.mean(rewards)),
+                    'avg_latency': float(info.get('total_latency', 0.0) / max(env.num_users, 1)),
+                    'total_energy': float(info.get('total_energy', 0.0)),
+                    'completed_tasks': int(info.get('completed_tasks', 0)),
+                    'deadline_violations': int(info.get('deadline_violations', 0)),
+                    'completion_ratio_pct': float(info.get('completed_tasks', 0) / max(info.get('tasks_generated', 1), 1) * 100.0)
+                }
+                metrics_file.write(json.dumps(step_data) + "\n")
+                if global_step % 50 == 0:
+                    metrics_file.flush()
+
             obs, state = next_obs, next_state
 
             if done:
@@ -109,7 +129,7 @@ def train_single_seed(args, seed, method="MAPPO"):
         log_interval = _cfg.MAPPO_ROLLOUT_LENGTH if args.total_steps <= 20000 else _cfg.LOG_INTERVAL
         if (global_step % log_interval < _cfg.MAPPO_ROLLOUT_LENGTH) or (global_step >= args.total_steps):
             summary = tracker.get_episode_summary()
-            mean_ep_reward = update_info.get('actor_loss', 0.0)
+            mean_ep_reward = summary.get('avg_reward', 0.0)
             elapsed = time.time() - start_time
             sps = global_step / max(elapsed, 1.0)
 
@@ -121,8 +141,15 @@ def train_single_seed(args, seed, method="MAPPO"):
             if mean_ep_reward > best_reward:
                 best_reward = mean_ep_reward
                 agent.save(os.path.join(out_dir, "best_model.pt"))
+                if method == "MAPPO":
+                    agent.save(os.path.join(_cfg.CHECKPOINT_DIR, "best_model.pt"))
+
+    if metrics_file is not None:
+        metrics_file.close()
 
     agent.save(os.path.join(out_dir, "final_model.pt"))
+    if method == "MAPPO":
+        agent.save(os.path.join(_cfg.CHECKPOINT_DIR, "final_model.pt"))
     final_summary = tracker.get_episode_summary()
     print(f"  Finished Seed {seed}! Final Completion Ratio: {final_summary['completion_ratio_pct']:.2f}%\n")
     return final_summary
@@ -151,7 +178,7 @@ def train_multi_seeds(args):
 
     # Compute 95% Confidence Intervals across seeds
     latencies = [r['avg_latency'] for r in all_seed_results]
-    energies = [r['total_energy'] for r in all_seed_results]
+    energies = [r.get('avg_energy', r['total_energy']) for r in all_seed_results]
     ratios = [r['completion_ratio_pct'] for r in all_seed_results]
     distances = [r['trajectory_distance_m'] for r in all_seed_results]
 
