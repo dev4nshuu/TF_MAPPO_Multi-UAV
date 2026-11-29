@@ -64,9 +64,8 @@ def run_100_episodes(num_episodes=100, max_steps_per_episode=500, device='cpu'):
 
     # Auto-load trained model checkpoint if available
     ckpt_candidates = [
+        "results/checkpoints/TF-MAPPO_seed42/best_model.pt",
         "results/checkpoints/MAPPO_seed42/best_model.pt",
-        "results/checkpoints/DMJO/full/best_model.pt",
-        "results/checkpoints/MAPPO/full/best_model.pt",
         "results/checkpoints/best_model.pt",
         "results/checkpoints/final_model.pt"
     ]
@@ -83,7 +82,10 @@ def run_100_episodes(num_episodes=100, max_steps_per_episode=500, device='cpu'):
 
     episode_rewards = []
     episode_latencies = []
+    episode_svc_latencies = []
+    episode_jp1 = []
     episode_energies = []
+    episode_ep_energies_kj = []
     episode_completion_ratios = []
     episode_traj_costs = []
     episode_eligibilities = []
@@ -92,50 +94,36 @@ def run_100_episodes(num_episodes=100, max_steps_per_episode=500, device='cpu'):
 
     for ep in range(1, num_episodes + 1):
         obs, state = env.reset()
+        tr = MetricTracker()
         ep_reward = 0.0
-        ep_latency_sum = 0.0
-        ep_energy_sum = 0.0
-        ep_tasks_completed = 0
-        ep_tasks_generated = 0
-        ep_traj_dist = 0.0
         ep_eligibility_sum = 0.0
-
-        prev_uav_pos = np.array([u.position.copy() for u in env.uavs[:env.num_active]])
 
         for t in range(max_steps_per_episode):
             action_mask = env.get_action_mask()
-            actions, _, _ = agent.get_actions(obs, state, action_mask=action_mask)
+            actions, _, _ = agent.get_actions(obs, state, action_mask=action_mask, deterministic=True)
 
             next_obs, next_state, rewards, done, info = env.step(actions)
+            tr.update_step(env, rewards, info)
 
             ep_reward += float(np.mean(rewards[:env.num_active]))
-
-            slot_lat = info.get('total_latency', 0.0) / max(env.num_users, 1)
-            ep_latency_sum += slot_lat
-
-            slot_energy = info.get('total_energy', 0.0)
-            ep_energy_sum += slot_energy
-
-            curr_uav_pos = np.array([u.position.copy() for u in env.uavs[:env.num_active]])
-            ep_traj_dist += np.sum(np.linalg.norm(curr_uav_pos[:, :2] - prev_uav_pos[:, :2], axis=1))
-            prev_uav_pos = curr_uav_pos
-
             eligibility_ratio = np.mean(env.trust_manager.eligibility[:env.num_active])
             ep_eligibility_sum += eligibility_ratio
 
-            ep_tasks_completed += info.get('completed_tasks', 0)
-            ep_tasks_generated += info.get('tasks_generated', max(info.get('completed_tasks', 0) + info.get('deadline_violations', 0), 1))
-
             obs, state = next_obs, next_state
 
-        avg_ep_latency = ep_latency_sum / max_steps_per_episode
-        avg_ep_energy = ep_energy_sum / max_steps_per_episode
-        completion_ratio = ep_tasks_completed / max(ep_tasks_generated, 1)
+        s = tr.get_episode_summary()
+        avg_ep_latency = s['avg_latency']
+        avg_ep_energy = s['avg_energy']
+        completion_ratio = s['completion_ratio_pct'] / 100.0
+        ep_traj_dist = s['trajectory_distance_m']
         avg_eligibility = ep_eligibility_sum / max_steps_per_episode
 
         episode_rewards.append(ep_reward)
         episode_latencies.append(avg_ep_latency)
+        episode_svc_latencies.append(s['service_latency'])
+        episode_jp1.append(s['j_p1'])
         episode_energies.append(avg_ep_energy)
+        episode_ep_energies_kj.append(s['ep_energy_kj'])
         episode_completion_ratios.append(completion_ratio)
         episode_traj_costs.append(ep_traj_dist)
         episode_eligibilities.append(avg_eligibility)
@@ -157,9 +145,12 @@ def run_100_episodes(num_episodes=100, max_steps_per_episode=500, device='cpu'):
         "num_episodes": num_episodes,
         "max_steps_per_episode": max_steps_per_episode,
         "metrics": {
+            "j_p1": MetricTracker.compute_confidence_interval(episode_jp1),
             "reward": MetricTracker.compute_confidence_interval(episode_rewards),
             "task_latency_s": MetricTracker.compute_confidence_interval(episode_latencies),
+            "service_latency_s": MetricTracker.compute_confidence_interval(episode_svc_latencies),
             "uav_energy_j": MetricTracker.compute_confidence_interval(episode_energies),
+            "ep_energy_kj": MetricTracker.compute_confidence_interval(episode_ep_energies_kj),
             "completion_ratio_pct": MetricTracker.compute_confidence_interval(np.array(episode_completion_ratios) * 100),
             "trajectory_distance_m": MetricTracker.compute_confidence_interval(episode_traj_costs),
             "uav_eligibility_pct": MetricTracker.compute_confidence_interval(np.array(episode_eligibilities) * 100),

@@ -170,20 +170,9 @@ class TrustFaultManager:
         """
         mask = np.ones((self.n_uavs, action_dim), dtype=np.float32)
 
+        # Enforce strictly binary feasibility mask on action dimensions
         for m in range(self.n_uavs):
-            # Ineligible UAVs (tau_m=0 or phi_m=0) or depleted battery cannot execute tasks
             if self.eligibility[m] == 0 or uav_batteries[m] < min_battery_res:
                 mask[m, :] = 0.0
-
-        # Safety distance constraint between active UAVs
-        for m in range(self.n_uavs):
-            if self.eligibility[m] == 0:
-                continue
-            for n in range(self.n_uavs):
-                if m != n and self.eligibility[n] == 1:
-                    dist = np.linalg.norm(uav_positions[m][:2] - uav_positions[n][:2])
-                    if dist < safe_dist:
-                        # Mask movement toward each other if dangerously close
-                        mask[m, :2] = 0.5
 
         return mask

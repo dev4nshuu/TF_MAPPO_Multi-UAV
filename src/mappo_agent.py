@@ -60,13 +60,14 @@ class MAPPOAgent:
     METHOD = "MAPPO"
 
     def __init__(self, obs_dim, state_dim, action_dim, n_agents,
-                 device='cpu', share_actor=True):
+                 device='cpu', share_actor=True, use_action_mask=True):
         self.obs_dim     = obs_dim
         self.state_dim   = state_dim
         self.action_dim  = action_dim
         self.n_agents    = n_agents
         self.device      = device
         self.share_actor = share_actor
+        self.use_action_mask = use_action_mask
 
         if share_actor:
             self.actor  = _ActorClass(
@@ -108,10 +109,12 @@ class MAPPOAgent:
         self.total_updates = 0
 
     @torch.inference_mode()
-    def get_actions(self, obs_all, state, action_mask=None, num_active=None):
+    def get_actions(self, obs_all, state, action_mask=None, num_active=None, deterministic=False):
         """
-        Select feasible actions for all agents using action masks.
+        Select feasible actions for all agents using action masks (if enabled).
         """
+        if not self.use_action_mask:
+            action_mask = None
         n_active  = num_active or self.n_agents
         actions   = np.zeros((self.n_agents, self.action_dim))
         log_probs = np.zeros(self.n_agents)
@@ -127,9 +130,13 @@ class MAPPOAgent:
                     np.ascontiguousarray(action_mask[:n_active], dtype=np.float32)
                 ).to(self.device, non_blocking=True)
 
-            a_batch, lp_batch    = self.actor.get_action_and_log_prob(obs_batch, action_mask=mask_batch)
-            actions[:n_active]   = a_batch.cpu().numpy()
-            log_probs[:n_active] = lp_batch.cpu().numpy().flatten()
+            if deterministic:
+                a_batch = self.actor.get_action(obs_batch, action_mask=mask_batch, deterministic=True)
+                actions[:n_active] = a_batch.cpu().numpy()
+            else:
+                a_batch, lp_batch    = self.actor.get_action_and_log_prob(obs_batch, action_mask=mask_batch)
+                actions[:n_active]   = a_batch.cpu().numpy()
+                log_probs[:n_active] = lp_batch.cpu().numpy().flatten()
         else:
             for i in range(n_active):
                 obs_t = torch.from_numpy(
@@ -181,7 +188,7 @@ class MAPPOAgent:
                 obs          = batch['obs'].to(self.device, non_blocking=True)
                 states       = batch['states'].to(self.device, non_blocking=True)
                 actions      = batch['actions'].to(self.device, non_blocking=True)
-                masks        = batch.get('action_masks', None)
+                masks        = batch.get('action_masks', None) if self.use_action_mask else None
                 if masks is not None:
                     masks = masks.to(self.device, non_blocking=True)
                 old_log_probs= batch['old_log_probs'].to(self.device, non_blocking=True)
@@ -189,8 +196,11 @@ class MAPPOAgent:
                 returns      = batch['returns'].to(self.device, non_blocking=True)
                 old_values   = batch['old_values'].to(self.device, non_blocking=True)
 
-                # Normalize advantages per mini-batch
-                adv_std  = advantages.std()
+                if obs.shape[0] < 2:
+                    continue
+
+                # Normalize advantages per mini-batch safely
+                adv_std  = advantages.std(unbiased=False)
                 adv_mean = advantages.mean()
                 advantages_norm = (advantages - adv_mean) / (adv_std + 1e-8)
 

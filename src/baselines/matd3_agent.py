@@ -40,7 +40,7 @@ MATD3_NOISE_STD       = 0.1     # Exploration noise
 MATD3_POLICY_NOISE    = 0.2     # Target policy smoothing noise
 MATD3_NOISE_CLIP      = 0.5     # Clip target policy noise
 MATD3_POLICY_DELAY    = 2       # Actor update every d critic steps
-MATD3_BATCH_SIZE      = 256
+MATD3_BATCH_SIZE      = 128
 MATD3_REPLAY_CAP      = 200_000
 
 
@@ -187,7 +187,7 @@ class MATD3Agent:
     # Action selection
     # ----------------------------------------------------------
     @torch.inference_mode()
-    def get_actions(self, obs_all, state, num_active=None, **kwargs):
+    def get_actions(self, obs_all, state, num_active=None, deterministic=False, **kwargs):
         n_active  = num_active or self.n_agents
         actions   = np.zeros((self.n_agents, self.action_dim), dtype=np.float32)
         log_probs = np.zeros(self.n_agents, dtype=np.float32)
@@ -198,8 +198,11 @@ class MATD3Agent:
                 np.ascontiguousarray(obs_all[i], dtype=np.float32)
             ).unsqueeze(0).to(self.device)
             act   = self.actors[i % len(self.actors)](obs_t).cpu().numpy().flatten()
-            noise = np.random.normal(0, MATD3_NOISE_STD, act.shape)
-            actions[i] = np.clip(act + noise, -1.0, 1.0)
+            if deterministic:
+                actions[i] = np.clip(act, -1.0, 1.0)
+            else:
+                noise = np.random.normal(0, MATD3_NOISE_STD, act.shape)
+                actions[i] = np.clip(act + noise, -1.0, 1.0)
 
         return actions, log_probs, values
 
@@ -216,84 +219,81 @@ class MATD3Agent:
     # ----------------------------------------------------------
     # MATD3 Update
     # ----------------------------------------------------------
-    def update(self, buffer=None) -> dict:
+    def update(self, buffer=None, n_updates=4) -> dict:
         if len(self.replay) < MATD3_BATCH_SIZE:
             return dict(actor_loss=0.0, critic_loss=0.0,
                         entropy=0.0, approx_kl=0.0)
 
-        self.total_updates  += 1
-        self._critic_steps  += 1
-
-        (obs, state, actions, rewards, next_obs,
-         next_state, dones) = self.replay.sample(MATD3_BATCH_SIZE, self.device)
-
-        B, N = obs.shape[0], self.n_agents
-
-        # ── Target actions with smoothing noise ───────────────────
-        with torch.no_grad():
-            next_acts_list = []
-            for i in range(N):
-                ta  = self.target_actors[i % len(self.target_actors)]
-                na  = ta(next_obs[:, i, :])
-                eps = torch.randn_like(na).clamp(-MATD3_NOISE_CLIP,
-                                                  MATD3_NOISE_CLIP) * MATD3_POLICY_NOISE
-                next_acts_list.append((na + eps).clamp(-1.0, 1.0))
-            next_acts_all = torch.cat(next_acts_list, dim=-1)
-
         critic_loss_total = 0.0
         actor_loss_total  = 0.0
 
-        for i in range(N):
-            acts_flat = actions.reshape(B, N * self.action_dim)
+        for _ in range(n_updates):
+            self.total_updates  += 1
+            self._critic_steps  += 1
 
-            # ── Twin critic update ─────────────────────────────────
-            q1, q2 = self.critics[i](state, acts_flat)
+            (obs, state, actions, rewards, next_obs,
+             next_state, dones) = self.replay.sample(MATD3_BATCH_SIZE, self.device)
+
+            B, N = obs.shape[0], self.n_agents
 
             with torch.no_grad():
-                tq1, tq2 = self.target_critics[i](next_state, next_acts_all)
-                q_target  = (rewards[:, i]
-                             + MATD3_GAMMA * (1 - dones)
-                             * torch.min(tq1, tq2))
+                next_acts_list = []
+                for i in range(N):
+                    ta  = self.target_actors[i % len(self.target_actors)]
+                    na  = ta(next_obs[:, i, :])
+                    eps = torch.randn_like(na).clamp(-MATD3_NOISE_CLIP,
+                                                      MATD3_NOISE_CLIP) * MATD3_POLICY_NOISE
+                    next_acts_list.append((na + eps).clamp(-1.0, 1.0))
+                next_acts_all = torch.cat(next_acts_list, dim=-1)
 
-            c_loss = F.mse_loss(q1, q_target) + F.mse_loss(q2, q_target)
-            self.critic_opts[i].zero_grad()
-            c_loss.backward()
-            nn.utils.clip_grad_norm_(self.critics[i].parameters(),
-                                     MAPPO_MAX_GRAD_NORM)
-            self.critic_opts[i].step()
-            critic_loss_total += c_loss.item()
+            for i in range(N):
+                acts_flat = actions.reshape(B, N * self.action_dim)
 
-            # ── Delayed actor update ───────────────────────────────
-            if self._critic_steps % MATD3_POLICY_DELAY == 0:
-                curr_acts_list = []
-                for j in range(N):
-                    if j == i:
-                        curr_acts_list.append(
-                            self.actors[j % len(self.actors)](obs[:, j, :]))
-                    else:
-                        curr_acts_list.append(actions[:, j, :].detach())
-                curr_acts_all = torch.cat(curr_acts_list, dim=-1)
+                q1, q2 = self.critics[i](state, acts_flat)
 
-                a_loss = -self.critics[i].q1_only(state, curr_acts_all).mean()
-                self.actor_opts[i].zero_grad()
-                a_loss.backward()
-                nn.utils.clip_grad_norm_(self.actors[i].parameters(),
+                with torch.no_grad():
+                    tq1, tq2 = self.target_critics[i](next_state, next_acts_all)
+                    q_target  = (rewards[:, i]
+                                 + MATD3_GAMMA * (1 - dones)
+                                 * torch.min(tq1, tq2))
+
+                c_loss = F.mse_loss(q1, q_target) + F.mse_loss(q2, q_target)
+                self.critic_opts[i].zero_grad()
+                c_loss.backward()
+                nn.utils.clip_grad_norm_(self.critics[i].parameters(),
                                          MAPPO_MAX_GRAD_NORM)
-                self.actor_opts[i].step()
-                actor_loss_total += a_loss.item()
+                self.critic_opts[i].step()
+                critic_loss_total += c_loss.item()
 
-                # Polyak update targets
-                for p, tp in zip(self.actors[i].parameters(),
-                                  self.target_actors[i].parameters()):
-                    tp.data.copy_(MATD3_TAU * p.data + (1 - MATD3_TAU) * tp.data)
-                for p, tp in zip(self.critics[i].parameters(),
-                                  self.target_critics[i].parameters()):
-                    tp.data.copy_(MATD3_TAU * p.data + (1 - MATD3_TAU) * tp.data)
+                if self._critic_steps % MATD3_POLICY_DELAY == 0:
+                    curr_acts_list = []
+                    for j in range(N):
+                        if j == i:
+                            curr_acts_list.append(
+                                self.actors[j % len(self.actors)](obs[:, j, :]))
+                        else:
+                            curr_acts_list.append(actions[:, j, :].detach())
+                    curr_acts_all = torch.cat(curr_acts_list, dim=-1)
 
-        update_every = MATD3_POLICY_DELAY
+                    a_loss = -self.critics[i].q1_only(state, curr_acts_all).mean()
+                    self.actor_opts[i].zero_grad()
+                    a_loss.backward()
+                    nn.utils.clip_grad_norm_(self.actors[i].parameters(),
+                                             MAPPO_MAX_GRAD_NORM)
+                    self.actor_opts[i].step()
+                    actor_loss_total += a_loss.item()
+
+                    for p, tp in zip(self.actors[i].parameters(),
+                                      self.target_actors[i].parameters()):
+                        tp.data.copy_(MATD3_TAU * p.data + (1 - MATD3_TAU) * tp.data)
+                    for p, tp in zip(self.critics[i].parameters(),
+                                      self.target_critics[i].parameters()):
+                        tp.data.copy_(MATD3_TAU * p.data + (1 - MATD3_TAU) * tp.data)
+
+        denom = max(n_updates * self.n_agents, 1)
         return dict(
-            actor_loss  = actor_loss_total  / N,
-            critic_loss = critic_loss_total / N,
+            actor_loss  = actor_loss_total  / denom,
+            critic_loss = critic_loss_total / denom,
             entropy     = 0.0,
             approx_kl   = 0.0,
         )
@@ -312,10 +312,14 @@ class MATD3Agent:
         torch.save(state, path)
 
     def load(self, path: str):
-        ckpt = torch.load(path, map_location=self.device)
-        self.total_updates = ckpt.get('total_updates', 0)
-        for i in range(self.n_agents):
-            self.actors[i].load_state_dict(ckpt[f'actor_{i}'])
-            self.target_actors[i].load_state_dict(ckpt[f'target_actor_{i}'])
-            self.critics[i].load_state_dict(ckpt[f'critic_{i}'])
-            self.target_critics[i].load_state_dict(ckpt[f'target_critic_{i}'])
+        try:
+            ckpt = torch.load(path, map_location=self.device)
+            self.total_updates = ckpt.get('total_updates', 0)
+            for i in range(self.n_agents):
+                self.actors[i].load_state_dict(ckpt[f'actor_{i}'])
+                self.target_actors[i].load_state_dict(ckpt[f'target_actor_{i}'])
+                self.critics[i].load_state_dict(ckpt[f'critic_{i}'])
+                self.target_critics[i].load_state_dict(ckpt[f'target_critic_{i}'])
+            return True
+        except Exception:
+            return False

@@ -41,7 +41,7 @@ from config import (
 MADDPG_GAMMA        = 0.99
 MADDPG_TAU          = 0.005   # Polyak averaging for target networks
 MADDPG_NOISE_STD    = 0.1     # Gaussian exploration noise σ
-MADDPG_BATCH_SIZE   = 256
+MADDPG_BATCH_SIZE   = 128
 MADDPG_REPLAY_CAP   = 200_000
 
 
@@ -183,10 +183,9 @@ class MADDPGAgent:
     # Action selection
     # ----------------------------------------------------------
     @torch.inference_mode()
-    def get_actions(self, obs_all, state, num_active=None, **kwargs):
+    def get_actions(self, obs_all, state, num_active=None, deterministic=False, **kwargs):
         """
-        Returns deterministic actions + Gaussian exploration noise.
-        log_probs and values are zeros (MADDPG is off-policy / Q-based).
+        Returns deterministic actions + Gaussian exploration noise (unless deterministic=True).
         """
         n_active  = num_active or self.n_agents
         actions   = np.zeros((self.n_agents, self.action_dim), dtype=np.float32)
@@ -199,9 +198,11 @@ class MADDPGAgent:
             ).unsqueeze(0).to(self.device)
             actor    = self.actors[i % len(self.actors)]
             act      = actor(obs_t).cpu().numpy().flatten()
-            # Exploration noise
-            noise    = np.random.normal(0, MADDPG_NOISE_STD, act.shape)
-            actions[i] = np.clip(act + noise, -1.0, 1.0)
+            if deterministic:
+                actions[i] = np.clip(act, -1.0, 1.0)
+            else:
+                noise    = np.random.normal(0, MADDPG_NOISE_STD, act.shape)
+                actions[i] = np.clip(act + noise, -1.0, 1.0)
 
         # Cache for replay push
         self._prev_obs   = obs_all.copy()
@@ -226,88 +227,77 @@ class MADDPGAgent:
     # ----------------------------------------------------------
     # MADDPG Update
     # ----------------------------------------------------------
-    def update(self, buffer=None) -> dict:
+    def update(self, buffer=None, n_updates=4) -> dict:
         """
         Off-policy MADDPG update from replay buffer.
-
-        `buffer` is accepted for interface compatibility but ignored —
-        MADDPG samples from its own replay buffer.
-
-        Returns metrics dict matching MAPPOAgent's format.
         """
         if len(self.replay) < MADDPG_BATCH_SIZE:
             return dict(actor_loss=0.0, critic_loss=0.0,
                         entropy=0.0, approx_kl=0.0)
 
-        self.total_updates += 1
-        (obs, state, actions, rewards, next_obs,
-         next_state, dones) = self.replay.sample(MADDPG_BATCH_SIZE, self.device)
-
-        # obs      : (B, N, obs_dim)
-        # actions  : (B, N, act_dim)
-        B, N = obs.shape[0], self.n_agents
-
-        # Target joint actions from target actors
-        with torch.no_grad():
-            next_acts_list = []
-            for i in range(N):
-                ta   = self.target_actors[i % len(self.target_actors)]
-                na_i = ta(next_obs[:, i, :])
-                next_acts_list.append(na_i)
-            next_acts_all = torch.cat(next_acts_list, dim=-1)  # (B, N*act_dim)
-
         actor_loss_total  = 0.0
         critic_loss_total = 0.0
+        for _ in range(n_updates):
+            self.total_updates += 1
+            (obs, state, actions, rewards, next_obs,
+             next_state, dones) = self.replay.sample(MADDPG_BATCH_SIZE, self.device)
 
-        for i in range(N):
-            # ── Critic update ──────────────────────────────────────
-            acts_flat = actions.reshape(B, N * self.action_dim)
-            q_current = self.critics[i](state, acts_flat)
+            B, N = obs.shape[0], self.n_agents
 
             with torch.no_grad():
-                q_target = (rewards[:, i]
-                            + MADDPG_GAMMA * (1 - dones)
-                            * self.target_critics[i](next_state, next_acts_all))
+                next_acts_list = []
+                for i in range(N):
+                    ta   = self.target_actors[i % len(self.target_actors)]
+                    na_i = ta(next_obs[:, i, :])
+                    next_acts_list.append(na_i)
+                next_acts_all = torch.cat(next_acts_list, dim=-1)
 
-            c_loss = F.mse_loss(q_current, q_target)
-            self.critic_opts[i].zero_grad()
-            c_loss.backward()
-            nn.utils.clip_grad_norm_(self.critics[i].parameters(),
-                                     MAPPO_MAX_GRAD_NORM)
-            self.critic_opts[i].step()
-            critic_loss_total += c_loss.item()
+            for i in range(N):
+                acts_flat = actions.reshape(B, N * self.action_dim)
+                q_current = self.critics[i](state, acts_flat)
 
-            # ── Actor update ───────────────────────────────────────
-            # Only agent i's action is differentiable
-            curr_acts_list = []
-            for j in range(N):
-                if j == i:
-                    curr_acts_list.append(
-                        self.actors[j % len(self.actors)](obs[:, j, :]))
-                else:
-                    curr_acts_list.append(actions[:, j, :].detach())
-            curr_acts_all = torch.cat(curr_acts_list, dim=-1)
+                with torch.no_grad():
+                    q_target = (rewards[:, i]
+                                + MADDPG_GAMMA * (1 - dones)
+                                * self.target_critics[i](next_state, next_acts_all))
 
-            a_loss = -self.critics[i](state, curr_acts_all).mean()
-            self.actor_opts[i].zero_grad()
-            a_loss.backward()
-            nn.utils.clip_grad_norm_(self.actors[i].parameters(),
-                                     MAPPO_MAX_GRAD_NORM)
-            self.actor_opts[i].step()
-            actor_loss_total += a_loss.item()
+                c_loss = F.mse_loss(q_current, q_target)
+                self.critic_opts[i].zero_grad()
+                c_loss.backward()
+                nn.utils.clip_grad_norm_(self.critics[i].parameters(),
+                                         MAPPO_MAX_GRAD_NORM)
+                self.critic_opts[i].step()
+                critic_loss_total += c_loss.item()
 
-        # ── Polyak update target networks ─────────────────────────
-        for i in range(N):
-            for p, tp in zip(self.actors[i].parameters(),
-                              self.target_actors[i].parameters()):
-                tp.data.copy_(MADDPG_TAU * p.data + (1 - MADDPG_TAU) * tp.data)
-            for p, tp in zip(self.critics[i].parameters(),
-                              self.target_critics[i].parameters()):
-                tp.data.copy_(MADDPG_TAU * p.data + (1 - MADDPG_TAU) * tp.data)
+                curr_acts_list = []
+                for j in range(N):
+                    if j == i:
+                        curr_acts_list.append(
+                            self.actors[j % len(self.actors)](obs[:, j, :]))
+                    else:
+                        curr_acts_list.append(actions[:, j, :].detach())
+                curr_acts_all = torch.cat(curr_acts_list, dim=-1)
 
+                a_loss = -self.critics[i](state, curr_acts_all).mean()
+                self.actor_opts[i].zero_grad()
+                a_loss.backward()
+                nn.utils.clip_grad_norm_(self.actors[i].parameters(),
+                                         MAPPO_MAX_GRAD_NORM)
+                self.actor_opts[i].step()
+                actor_loss_total += a_loss.item()
+
+            for i in range(N):
+                for p, tp in zip(self.actors[i].parameters(),
+                                  self.target_actors[i].parameters()):
+                    tp.data.copy_(MADDPG_TAU * p.data + (1 - MADDPG_TAU) * tp.data)
+                for p, tp in zip(self.critics[i].parameters(),
+                                  self.target_critics[i].parameters()):
+                    tp.data.copy_(MADDPG_TAU * p.data + (1 - MADDPG_TAU) * tp.data)
+
+        denom = max(n_updates * self.n_agents, 1)
         return dict(
-            actor_loss  = actor_loss_total  / N,
-            critic_loss = critic_loss_total / N,
+            actor_loss  = actor_loss_total  / denom,
+            critic_loss = critic_loss_total / denom,
             entropy     = 0.0,
             approx_kl   = 0.0,
         )
@@ -329,10 +319,14 @@ class MADDPGAgent:
         torch.save(state, path)
 
     def load(self, path: str):
-        ckpt = torch.load(path, map_location=self.device)
-        self.total_updates = ckpt.get('total_updates', 0)
-        for i in range(self.n_agents):
-            self.actors[i].load_state_dict(ckpt[f'actor_{i}'])
-            self.target_actors[i].load_state_dict(ckpt[f'target_actor_{i}'])
-            self.critics[i].load_state_dict(ckpt[f'critic_{i}'])
-            self.target_critics[i].load_state_dict(ckpt[f'target_critic_{i}'])
+        try:
+            ckpt = torch.load(path, map_location=self.device)
+            self.total_updates = ckpt.get('total_updates', 0)
+            for i in range(self.n_agents):
+                self.actors[i].load_state_dict(ckpt[f'actor_{i}'])
+                self.target_actors[i].load_state_dict(ckpt[f'target_actor_{i}'])
+                self.critics[i].load_state_dict(ckpt[f'critic_{i}'])
+                self.target_critics[i].load_state_dict(ckpt[f'target_critic_{i}'])
+            return True
+        except Exception:
+            return False

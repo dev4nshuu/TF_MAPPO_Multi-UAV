@@ -1,15 +1,15 @@
 """
 Action-Masked Gaussian Actor for MAPPO
 =======================================
-Standard Gaussian MLP actor for multi-agent policy optimization with
+Gaussian MLP actor for multi-agent policy optimization with
 State-Dependent Action Masking support.
 Maps local observations to continuous mean and std parameters, sampling
-feasible actions bounded by Tanh and action masks.
+feasible actions bounded by Tanh and masking out infeasible dimensions
+cleanly in both action output and log-probability computation.
 """
 
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 from torch.distributions import Normal
 import numpy as np
 
@@ -34,7 +34,7 @@ class GaussianOnlyActor(nn.Module):
     """
     Action-Masked Gaussian MLP actor for MAPPO.
     Generates continuous actions bounded in [-1, 1] using Tanh, while applying
-    state-dependent action masks to eliminate infeasible decisions.
+    binary state-dependent action masks without corrupting log-probabilities.
     """
     def __init__(self, obs_dim, action_dim, hidden_dim=256, K=3):
         super().__init__()
@@ -45,27 +45,30 @@ class GaussianOnlyActor(nn.Module):
         self.mu_head = nn.Linear(hidden_dim, action_dim)
         self.log_std_head = nn.Linear(hidden_dim, action_dim)
 
-        # Initialize std range bounds
-        self.min_log_std = -20
-        self.max_log_std = 2
+        self.min_log_std = -5.0
+        self.max_log_std = 1.0
 
     def forward(self, obs):
         features = self.encoder(obs)
-        mu = self.mu_head(features)
+        mu = torch.tanh(self.mu_head(features)) * 2.0
         log_std = self.log_std_head(features)
         log_std = torch.clamp(log_std, self.min_log_std, self.max_log_std)
         return mu, log_std
 
+    def _prepare_mask(self, action_mask, ref_tensor):
+        if action_mask is None:
+            return None
+        if isinstance(action_mask, np.ndarray):
+            action_mask = torch.from_numpy(action_mask).to(ref_tensor.device, dtype=ref_tensor.dtype)
+        else:
+            action_mask = action_mask.to(ref_tensor.device, dtype=ref_tensor.dtype)
+        if action_mask.shape != ref_tensor.shape:
+            return None
+        return (action_mask > 0.5).to(ref_tensor.dtype)
+
     def sample(self, obs, action_mask=None):
         mu, log_std = self.forward(obs)
-        
-        # Apply action mask to mean if provided
-        if action_mask is not None:
-            if isinstance(action_mask, np.ndarray):
-                action_mask = torch.from_numpy(action_mask).to(obs.device, dtype=obs.dtype)
-            # Mask infeasible action components
-            if action_mask.shape == mu.shape:
-                mu = mu * action_mask - 1e6 * (1.0 - action_mask)
+        mask = self._prepare_mask(action_mask, mu)
 
         std = torch.exp(log_std)
         dist = Normal(mu, std)
@@ -73,36 +76,38 @@ class GaussianOnlyActor(nn.Module):
         u = dist.rsample()
         action = torch.tanh(u)
 
-        # Apply hard mask to sampled output if mask shape matches
-        if action_mask is not None and action_mask.shape == action.shape:
-            action = action * action_mask
+        log_prob_dim = dist.log_prob(u) - torch.log(1.0 - action.pow(2) + 1e-6)
+        entropy_dim = dist.entropy()
 
-        # Log prob calculation with Tanh correction formula
-        log_prob = dist.log_prob(u) - torch.log(1 - action.pow(2) + 1e-6)
-        log_prob = log_prob.sum(dim=-1, keepdim=True)
-        entropy = dist.entropy().sum(dim=-1, keepdim=True)
+        if mask is not None:
+            action = action * mask
+            log_prob = (log_prob_dim * mask).sum(dim=-1, keepdim=True)
+            entropy = (entropy_dim * mask).sum(dim=-1, keepdim=True)
+        else:
+            log_prob = log_prob_dim.sum(dim=-1, keepdim=True)
+            entropy = entropy_dim.sum(dim=-1, keepdim=True)
 
         return action, log_prob, entropy
 
     def evaluate_actions(self, obs, actions, action_mask=None):
         mu, log_std = self.forward(obs)
-
-        if action_mask is not None:
-            if isinstance(action_mask, np.ndarray):
-                action_mask = torch.from_numpy(action_mask).to(obs.device, dtype=obs.dtype)
-            if action_mask.shape == mu.shape:
-                mu = mu * action_mask - 1e6 * (1.0 - action_mask)
+        mask = self._prepare_mask(action_mask, mu)
 
         std = torch.exp(log_std)
         dist = Normal(mu, std)
 
-        # Inverse Tanh mapping
-        actions_clamped = torch.clamp(actions, -0.999999, 0.999999)
+        actions_clamped = torch.clamp(actions, -0.9999, 0.9999)
         u = torch.atanh(actions_clamped)
 
-        log_prob = dist.log_prob(u) - torch.log(1 - actions_clamped.pow(2) + 1e-6)
-        log_prob = log_prob.sum(dim=-1, keepdim=True)
-        entropy = dist.entropy().sum(dim=-1, keepdim=True)
+        log_prob_dim = dist.log_prob(u) - torch.log(1.0 - actions_clamped.pow(2) + 1e-6)
+        entropy_dim = dist.entropy()
+
+        if mask is not None:
+            log_prob = (log_prob_dim * mask).sum(dim=-1, keepdim=True)
+            entropy = (entropy_dim * mask).sum(dim=-1, keepdim=True)
+        else:
+            log_prob = log_prob_dim.sum(dim=-1, keepdim=True)
+            entropy = entropy_dim.sum(dim=-1, keepdim=True)
 
         return log_prob, entropy
 
@@ -110,11 +115,9 @@ class GaussianOnlyActor(nn.Module):
         if deterministic:
             mu, _ = self.forward(obs)
             action = torch.tanh(mu)
-            if action_mask is not None:
-                if isinstance(action_mask, np.ndarray):
-                    action_mask = torch.from_numpy(action_mask).to(obs.device, dtype=obs.dtype)
-                if action_mask.shape == action.shape:
-                    action = action * action_mask
+            mask = self._prepare_mask(action_mask, action)
+            if mask is not None:
+                action = action * mask
             return action
         action, _, _ = self.sample(obs, action_mask=action_mask)
         return action
@@ -124,5 +127,4 @@ class GaussianOnlyActor(nn.Module):
         return action, log_prob
 
     def compute_diffusion_loss(self, obs, actions):
-        """No-op fallback for backwards compatibility."""
         return torch.tensor(0.0, device=obs.device)

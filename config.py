@@ -69,23 +69,23 @@ U2U_CONTROL_PKT_SIZE   = 1e5     # Size of control info exchanged (bits)
 # ============================================================
 # 4. TASK & COMPUTATION MODEL
 # ============================================================
-IOT_CPU_FREQUENCY      = 0.5e9   # IoT local CPU frequency (Hz)
-EFFECTIVE_CAPACITANCE  = 1e-28   # Switched capacitance coefficient kappa_m
+IOT_CPU_FREQUENCY      = 0.25e9  # IoT local CPU frequency (Hz, 250 MHz MCU)
+EFFECTIVE_CAPACITANCE  = 1e-27   # Switched capacitance coefficient kappa_m
 
-TASK_DATA_SIZE_RANGE   = (0.2e6, 1.5e6)  # Task data size range (bits: 200 kb - 1.5 Mb)
-TASK_DATA_SIZE         = 0.85e6
-TASK_CPU_CYCLES_RANGE  = (0.05e9, 0.35e9)  # Required CPU cycles per task (50M-350M cycles)
-TASK_DEADLINE_RANGE    = (1.0, 3.5)    # Task deadline range (seconds)
+TASK_DATA_SIZE_RANGE   = (0.4e6, 1.8e6)  # Task data size range (bits: 0.4 - 1.8 Mb)
+TASK_DATA_SIZE         = 1.1e6
+TASK_CPU_CYCLES_RANGE  = (0.10e9, 0.45e9)  # Required CPU cycles per task (100M-450M cycles)
+TASK_DEADLINE_RANGE    = (0.8, 2.2)    # Task deadline range (seconds)
 TASK_GENERATION_PROB   = 0.35          # Task generation probability per slot
 
 # ============================================================
 # 5. TRUST & FAULT MODEL
 # ============================================================
 CERTIFICATE_DURATION   = 400     # Certificate duration (slots)
-FAULT_PROBABILITY      = 0.002   # Per-slot UAV operational fault probability
+FAULT_PROBABILITY      = 0.008   # Per-slot UAV operational fault probability
 BATTERY_CAPACITY       = 300_000.0  # Total battery energy capacity (Joules, ~83.3 Wh)
 MIN_BATTERY_RESERVE    = 500.0   # Reserve energy threshold (Joules)
-MAX_SERVICE_RADIUS     = 600.0   # Maximum UAV service coverage radius (m)
+MAX_SERVICE_RADIUS     = 280.0   # Maximum UAV service coverage radius (m)
 
 # ============================================================
 # 6. TIME & MOBILITY MODEL
@@ -99,21 +99,25 @@ SLOT_DURATION          = TOTAL_TIME / NUM_TIME_SLOTS  # Delta_t = 1.0 s
 # ============================================================
 SAFE_INTER_UAV_DISTANCE = 10.0   # Minimum safe distance d_safe (m)
 MIN_TASK_COMPLETION_RATIO = 0.85 # Constraint C11 (eta_min)
+K_COMM_LIMIT            = 8      # Per-UAV simultaneous uplink limit K_m^comm
+R_MIN_RATE              = 1e4    # Minimum feasible link rate (10 kbps)
+BETA_TAR                = 0.35   # Cluster-target guidance coefficient
+PLANNING_RADIUS         = 250.0  # Geographical planning radius R_plan (m)
 
 # ============================================================
 # 8. MAPPO TRAINING HYPERPARAMETERS
 # ============================================================
-MAPPO_LR_ACTOR         = 3e-4
-MAPPO_LR_CRITIC        = 1e-4
+MAPPO_LR_ACTOR         = 5e-4
+MAPPO_LR_CRITIC        = 5e-4
 MAPPO_GAMMA            = 0.99
 MAPPO_GAE_LAMBDA       = 0.95
 MAPPO_CLIP_EPS         = 0.2
-MAPPO_ENTROPY_COEF     = 0.01
+MAPPO_ENTROPY_COEF     = 0.002
 MAPPO_VALUE_COEF       = 0.5
 MAPPO_MAX_GRAD_NORM    = 0.5
-MAPPO_ROLLOUT_LENGTH   = 500
-MAPPO_NUM_MINI_BATCHES = 5
-MAPPO_PPO_EPOCHS       = 4
+MAPPO_ROLLOUT_LENGTH   = 250
+MAPPO_NUM_MINI_BATCHES = 3
+MAPPO_PPO_EPOCHS       = 3
 MAPPO_HIDDEN_DIM       = 256
 MAPPO_CRITIC_HIDDEN_DIM = 512
 
@@ -128,8 +132,12 @@ NUM_SEEDS              = 5       # 5 random seeds for 95% CI reporting
 # ============================================================
 ALPHA_LATENCY          = 0.5     # Latency weight
 BETA_ENERGY            = 0.5     # Energy weight
-OMEGA_E                = 0.5     # Energy weight in Objective P1
-OMEGA_T                = 0.5     # Latency weight in Objective P1
+OMEGA_E                = 0.4     # Energy weight in Objective P1
+OMEGA_T                = 0.4     # Service latency weight in Objective P1
+OMEGA_D                = 0.2     # Missed-deadline weight in Objective P1
+E_REF                  = 600_000.0  # Reference episode energy (600 kJ)
+T_REF                  = 1.0     # Reference latency (1.0 s)
+T_MISS_PENALTY         = 1.0     # Noncompletion penalty T_miss (s)
 LAMBDA_W               = 0.5     # Workload coefficient in IoT clustering
 
 # Model Feature Flags
