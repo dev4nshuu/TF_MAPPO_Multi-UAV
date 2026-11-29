@@ -1,7 +1,7 @@
 """
 7th Semester Final End-Semester Project Report (IEEE Format, ~10 Pages)
 =======================================================================
-Authors: Prateik Pansare, Divya Devanshu, Agraj Singh
+Authors: Pratik Pansare (IIT2023213), Divya Devanshu (IIT2023505), Agraj Singh (IIT2023075)
 Project: Joint Task Offloading and Adaptive Trajectory Optimization in
          Trust- and Fault-Aware Multi-UAV Edge IoT Networks
 """
@@ -206,7 +206,7 @@ def draw_page_chrome(canvas, doc):
         canvas.drawString(45, h - 30, "7th Semester Final End-Semester Project Report — Trust- and Fault-Aware Multi-UAV MEC (TF-MAPPO)")
     canvas.setFont("TNR", 7.6)
     canvas.setFillColor(colors.HexColor("#6B7280"))
-    canvas.drawString(45, 28, "Prateik Pansare, Divya Devanshu, Agraj Singh  |  Codebase: github.com/dev4nshuu/TF_MAPPO_Multi-UAV")
+    canvas.drawString(45, 28, "Pratik Pansare (IIT2023213), Divya Devanshu (IIT2023505), Agraj Singh (IIT2023075)  |  github.com/dev4nshuu/TF_MAPPO_Multi-UAV")
     canvas.drawRightString(w - 45, 28, f"Page {page_num}")
     canvas.restoreState()
 
@@ -306,7 +306,7 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
         pagesize=letter,
         leftMargin=45, rightMargin=45, topMargin=46, bottomMargin=44,
         title="Joint Task Offloading and Adaptive Trajectory Optimization in Trust- and Fault-Aware Multi-UAV Edge IoT Networks",
-        author="Prateik Pansare, Divya Devanshu, Agraj Singh"
+        author="Pratik Pansare (IIT2023213), Divya Devanshu (IIT2023505), Agraj Singh (IIT2023075)"
     )
     frame = Frame(45, 44, 522, 702, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, id="main")
     doc.addPageTemplates([PageTemplate(id="IEEE", frames=[frame], onPage=draw_page_chrome)])
@@ -327,14 +327,14 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     author_tbl = Table([
         [
-            Paragraph("<b>Prateik Pansare</b>", styles["AuthorName"]),
+            Paragraph("<b>Pratik Pansare</b>", styles["AuthorName"]),
             Paragraph("<b>Divya Devanshu</b>", styles["AuthorName"]),
             Paragraph("<b>Agraj Singh</b>", styles["AuthorName"]),
         ],
         [
-            Paragraph("Department of Computer Science &amp; Engg.<br/>Final Year Project Group (7th Semester)", styles["AuthorAffil"]),
-            Paragraph("Department of Computer Science &amp; Engg.<br/>Final Year Project Group (7th Semester)", styles["AuthorAffil"]),
-            Paragraph("Department of Computer Science &amp; Engg.<br/>Final Year Project Group (7th Semester)", styles["AuthorAffil"]),
+            Paragraph("Enrollment No: IIT2023213<br/>Department of Information Technology<br/>7th Semester Project Group", styles["AuthorAffil"]),
+            Paragraph("Enrollment No: IIT2023505<br/>Department of Information Technology<br/>7th Semester Project Group", styles["AuthorAffil"]),
+            Paragraph("Enrollment No: IIT2023075<br/>Department of Information Technology<br/>7th Semester Project Group", styles["AuthorAffil"]),
         ],
     ], colWidths=[174, 174, 174])
     author_tbl.setStyle(TableStyle([
@@ -806,8 +806,8 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
         styles["BodyFirst"]
     ))
     b5.append(Paragraph(
-        '<b>Team Contribution:</b> Completed collaboratively with balanced responsibilities by <b>Prateik Pansare</b>, '
-        '<b>Divya Devanshu</b>, and <b>Agraj Singh</b>.',
+        '<b>Team Contribution:</b> Completed collaboratively with balanced responsibilities by <b>Pratik Pansare</b> (IIT2023213), '
+        '<b>Divya Devanshu</b> (IIT2023505), and <b>Agraj Singh</b> (IIT2023075), Department of Information Technology.',
         styles["Body"]
     ))
 
