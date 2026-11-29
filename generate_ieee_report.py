@@ -744,6 +744,28 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     story.append(two_col(block2))
 
+    c_rows = [
+        ["C1", "At most 1 non-exclusive target cluster per eligible UAV (\u2211<sub><i>c</i></sub> <i>x</i><sub><i>m</i>,<i>c</i></sub> \u2264 <i>e</i><sub><i>m</i></sub>).",
+         "C10–C11", "Onboard CPU frequency bounds: 0 \u2264 \u2211 <i>f</i><sub><i>j</i>,<i>m</i></sub> \u2264 <i>F</i><sub><i>m</i></sub><sup>max</sup>\u03c6<sub><i>m</i></sub>(<i>t</i>)."],
+        ["C2–C4", "Unique device task admission and existing partial-upload continuation.",
+         "C12", "Remaining battery energy reserve check: <i>E</i><sub><i>m</i></sub>(<i>t</i>+1) \u2265 500 J."],
+        ["C5–C6", "Concurrent link limit \u2211<sub><i>i</i></sub> <i>u</i><sub><i>i</i>,<i>m</i></sub> \u2264 <i>K</i><sub><i>m</i></sub><sup>comm</sup>=8 and single UAV/device.",
+         "C13–C14", "Fly-then-hover timing \u0394<i>t</i><sup>fly</sup>+\u0394<i>t</i><sup>hov</sup>=\u0394<i>t</i> and cruise velocity cap."],
+        ["C7", "Coverage &amp; trust/fault eligibility gate: <i>u</i><sub><i>i</i>,<i>m</i></sub> \u2264 \u03c7<sub><i>i</i>,<i>m</i></sub>(<i>t</i>)<i>e</i><sub><i>m</i></sub>(<i>t</i>).",
+         "C15–C16", "3D airspace bounds <b>q</b><sub><i>m</i></sub> \u2208 <b><i>Q</i></b><sub><i>m</i></sub> and collision separation <i>d</i><sub><i>m</i>,<i>n</i></sub><sup>path</sup> \u2265 10 m."],
+        ["C8–C9", "Equal active-link bandwidth split and minimum probe rate <i>R</i><sub>min</sub> = 10 kbps.",
+         "C17", "Binary integer constraints on <i>x</i><sub><i>m</i>,<i>c</i></sub>, <i>y</i><sub><i>i</i>,<i>m</i></sub>, and <i>u</i><sub><i>i</i>,<i>m</i></sub> \u2208 {0, 1}."],
+    ]
+    # Replace bare \u2208 with IN_SYM for crisp DVSerif rendering
+    c_rows_clean = []
+    for row in c_rows:
+        c_rows_clean.append([cell.replace("\u2208", IN_SYM) for cell in row])
+    story.append(build_ieee_table(
+        "TABLE I-B<br/>PHYSICAL, RADIO, COMPUTE, TRUST, AND FLIGHT-SAFETY CONSTRAINTS OF PROBLEM P1 (C1–C17)",
+        ["ID", "Radio, Offloading &amp; Navigation Constraints", "ID", "Compute, Energy &amp; Trajectory Safety Constraints"],
+        c_rows_clean, [38, 223, 44, 217], styles, left_col0=True
+    ))
+
     # ==========================================================================
     # WIDE FIGURE 2: TWO-STAGE CTDE WORKFLOW
     # ==========================================================================
@@ -1095,12 +1117,20 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
         t5_rows, [152, 82, 82, 82, 124], styles
     ))
 
+    story.append(make_wide_figure(
+        os.path.join(BASE_DIR, "results", "test_results", "paper_100_episodes", "plots", "paper_100_episodes_summary.png"),
+        "Fig. 6. Held-out 100-episode continuous evaluation trace (50,000 slots, [results/test_results/paper_100_episodes/]): "
+        "Episode-by-episode consistency across task completion latency (mean 0.889 s), UAV fleet energy (855.0 J/slot), "
+        "deadline completion ratio (80.2%), and executed fleet trajectory distance (5,123.9 m/episode).",
+        styles, max_w=490.0, max_h=240.0
+    ))
+
     # ==========================================================================
-    # WIDE FIGURES 6, 7, 8 + SECTION V-D & V-E
+    # WIDE FIGURES 7, 8, 9 + SECTION V-D & V-E
     # ==========================================================================
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_cluster_count_study.png"),
-        f"Fig. 6. Spatial cluster-count study (Section V-E, [results/logs/cluster_count_study.json]): (a) TF-MAPPO objective "
+        f"Fig. 7. Spatial cluster-count study (Section V-E, [results/logs/cluster_count_study.json]): (a) TF-MAPPO objective "
         f"<i>J</i><sub>P1</sub> and completion ratio \u03b7<sup>task</sup> across <i>C</i> {IN_SYM} {{2, 4, 6, 8, 12}} "
         "distinguishing validation selection (<i>C</i><sub>val</sub>=2) from geometric selection (<i>C</i><sub>geo</sub>=6), "
         "and (b) Interaction comparison across TF-MAPPO, Standard MAPPO, and Mobile Greedy-EDF.",
@@ -1109,7 +1139,7 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_uav_trajectories.png"),
-        "Fig. 7. Actual executed multi-UAV trajectories from held-out trace ([results/trajectories/flight_path_final.npz]): "
+        "Fig. 8. Actual executed multi-UAV trajectories from held-out trace ([results/trajectories/flight_path_final.npz]): "
         "(a) Top-down 2D flight paths over clustered <i>N</i>=100 IoT nodes and (b) 3D stratified altitude flight profiles "
         "(85–115 m) confirming inter-UAV collision separation.",
         styles, max_w=508.0, max_h=210.0
@@ -1117,22 +1147,22 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_uplink_queue_fault_recovery.png"),
-        "Fig. 8. Per-UAV constraint and fault-recovery timeline ([results/logs/detailed_trace_and_ablation.json]): "
+        "Fig. 9. Per-UAV constraint and fault-recovery timeline ([results/logs/detailed_trace_and_ablation.json]): "
         "(a) Instantaneous per-UAV active uplink counts strictly bounded below <i>K</i><sub><i>m</i></sub><sup>comm</sup>=8, "
         "(b) Persistent CPU queue dynamics (Gcycles), and (c) Certificate expiry (UAV-1, <i>t</i>=60..75) vs. operational "
         "fault recovery (UAV-2, <i>t</i>=110..125) preserving >80% fleet completion via eligible neighbors.",
-        styles, max_w=508.0, max_h=168.0
+        styles, max_w=508.0, max_h=175.0
     ))
 
     block6 = []
     block6.append(Paragraph("D. Cluster-Count Influence &amp; Operational Trace Insights", styles["Sec2"]))
     block6.append(Paragraph(
-        f'As illustrated in Fig. 6, sweeping <i>C</i> {IN_SYM} {{2, 4, 6, 8, 12}} distinguishes pure geometry '
+        f'As illustrated in Fig. 7, sweeping <i>C</i> {IN_SYM} {{2, 4, 6, 8, 12}} distinguishes pure geometry '
         '(<i>C</i><sub>geo</sub> = 6) from closed-loop control validation (<i>C</i><sub>val</sub> = 2: '
         '<i>J</i><sub>P1</sub> = 0.728, \u03b7<sup>task</sup> = 84.90%). Fewer macro navigation waypoints (<i>C</i>=2) let '
         'UAVs roam smoothly across broad overlapping radio footprints (<i>R</i><sub><i>m</i></sub><sup>srv</sup> = 280 m) '
         'without centroid-switching oscillations, outperforming Standard MAPPO (0.790) and Greedy-EDF (0.771). Meanwhile, '
-        'Figs. 7 and 8 confirm safe 3D stratification, strict <i>K</i><sub><i>m</i></sub><sup>comm</sup> \u2264 8 compliance '
+        'Figs. 8 and 9 confirm safe 3D stratification, strict <i>K</i><sub><i>m</i></sub><sup>comm</sup> \u2264 8 compliance '
         'on every slot, rapid queue drainage, and resilient traffic absorption during cert expiry (<i>t</i>=60..75) and '
         'hardware faults (<i>t</i>=110..125).',
         styles["BodyFirst"]
@@ -1142,7 +1172,7 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
     block6.append(Paragraph(
         'Across completed jobs (Table IV), TF-MAPPO spends 0.036 s on A2G upload, 0.057 s queueing, and 0.775 s executing, '
         'whereas Mobile Greedy-EDF stalls with 0.198 s upload and 0.686 s queueing backlog. Fleet energy comprises 408.4 kJ '
-        'propulsion (93.0%), 19.4 kJ CPU compute, and 11.5 kJ U2U signaling. Table VI and Fig. 9 isolate each TF-MAPPO pillar: '
+        'propulsion (93.0%), 19.4 kJ CPU compute, and 11.5 kJ U2U signaling. Table VI and Fig. 10 isolate each TF-MAPPO pillar: '
         'removing Action Masking introduces 206.6 blocked attempts (\u22123.02% completion); removing Cluster Guidance drops '
         'completion to 75.48% (0.835 P1 cost); and disabling Trust/Fault Checks inflicts the worst degradation (0.840 P1 cost, '
         '5,787 safety interventions, 459.5 kJ energy) as UAVs attempt futile offloads onto unavailable hosts.',
@@ -1194,18 +1224,18 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_latency_energy_ablation.png"),
-        "Fig. 9. Decompositions and ablation results ([results/logs/detailed_trace_and_ablation.json]): (a) Completed-task "
+        "Fig. 10. Decompositions and ablation results ([results/logs/detailed_trace_and_ablation.json]): (a) Completed-task "
         "latency split (upload, queue, execution), (b) Fleet energy split (propulsion, CPU compute, U2U control), and "
         "(c) Realized objective <i>J</i><sub>P1</sub> across full TF-MAPPO and four ablated architectures.",
         styles, max_w=510.0, max_h=195.0
     ))
 
     # ==========================================================================
-    # SECTION V-F: TA-REQUESTED SCALABILITY & SENSITIVITY STUDIES (FIGURES 10-13)
+    # SECTION V-F: TA-REQUESTED SCALABILITY & SENSITIVITY STUDIES (FIGURES 11-14)
     # ==========================================================================
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_ta_varying_iot_nodes.png"),
-        f"Fig. 10. TA-requested scalability study for increasing IoT devices <i>N</i> {IN_SYM} {{40, 60, 80, 100}} under "
+        f"Fig. 11. TA-requested scalability study for increasing IoT devices <i>N</i> {IN_SYM} {{40, 60, 80, 100}} under "
         "fixed fleet <i>M</i> = 5 UAVs ([results/logs/ta_experiments.json]): (a) Mean task latency across episodes and "
         "(b) Total UAV fleet energy consumption across episodes.",
         styles, max_w=510.0, max_h=205.0
@@ -1213,7 +1243,7 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_ta_varying_uavs.png"),
-        f"Fig. 11. TA-requested fleet scaling study for increasing UAVs <i>M</i> {IN_SYM} {{3, 4, 5, 6}} under fixed "
+        f"Fig. 12. TA-requested fleet scaling study for increasing UAVs <i>M</i> {IN_SYM} {{3, 4, 5, 6}} under fixed "
         "network load <i>N</i> = 100 IoT devices ([results/logs/ta_experiments.json]): (a) Mean task latency reduction and "
         "(b) Aggregate fleet energy across episodes.",
         styles, max_w=510.0, max_h=205.0
@@ -1221,7 +1251,7 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_ta_3panel_sensitivity.png"),
-        "Fig. 12. TA-requested parameter sensitivity comparing Mean Task Latency across all nine algorithms: (a) Uplink "
+        "Fig. 13. TA-requested parameter sensitivity comparing Mean Task Latency across all nine algorithms: (a) Uplink "
         "channel bandwidth <i>B</i> (5–25 MHz), (b) Task arrival rate \u03bb<sub><i>a</i></sub> (0.15–0.55 tasks/slot), "
         "and (c) IoT transmission power <i>P</i><sub><i>i</i></sub> (10–30 dBm).",
         styles, max_w=512.0, max_h=205.0
@@ -1229,7 +1259,7 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
 
     story.append(make_wide_figure(
         os.path.join(PLOT_DIR, "fig_ta_task_size_bars.png"),
-        f"Fig. 13. TA-requested end-of-results grouped hatched bar comparison across task data sizes <i>D</i><sub><i>j</i></sub> "
+        f"Fig. 14. TA-requested end-of-results grouped hatched bar comparison across task data sizes <i>D</i><sub><i>j</i></sub> "
         f"{IN_SYM} {{0.5, 1.0, 1.5, 2.0}} Mb: (a) Average task latency (s) and (b) Total UAV energy (kJ).",
         styles, max_w=510.0, max_h=205.0
     ))
@@ -1283,24 +1313,24 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
     block7 = []
     block7.append(Paragraph("F. Scalability &amp; Network Parameter Sensitivity (TA Studies)", styles["Sec2"]))
     block7.append(Paragraph(
-        'Figures 10–13 evaluate operational robustness across network densities and channel conditions requested during '
+        'Figures 11–14 evaluate operational robustness across network densities and channel conditions requested during '
         'project review:',
         styles["BodyFirst"]
     ))
     block7.append(Paragraph(
-        '\u2022 <b>IoT Density Scaling (Fig. 10, fixed <i>M</i>=5):</b> Growing <i>N</i> from 40 to 100 raises mean latency '
+        '\u2022 <b>IoT Density Scaling (Fig. 11, fixed <i>M</i>=5):</b> Growing <i>N</i> from 40 to 100 raises mean latency '
         'smoothly from 0.834 s to 0.941 s while fleet energy remains regulated within 468.5–500.1 kJ, showing that clustered '
         'navigation absorbs heavy request growth.',
         styles["Bullet"]
     ))
     block7.append(Paragraph(
-        '\u2022 <b>UAV Fleet Scaling (Fig. 11, fixed <i>N</i>=100):</b> Expanding the fleet from <i>M</i>=3 to <i>M</i>=6 UAVs '
+        '\u2022 <b>UAV Fleet Scaling (Fig. 12, fixed <i>N</i>=100):</b> Expanding the fleet from <i>M</i>=3 to <i>M</i>=6 UAVs '
         'drops mean latency from 0.954 s to 0.867 s and raises deadline completion from 75.23% to 80.84%, while propulsion '
         'energy scales proportionally from 279.0 kJ to 579.9 kJ.',
         styles["Bullet"]
     ))
     block7.append(Paragraph(
-        '\u2022 <b>Three-Panel Physical Sensitivity (Fig. 12):</b> Across <i>B</i>=5\u219225 MHz, TF-MAPPO maintains '
+        '\u2022 <b>Three-Panel Physical Sensitivity (Fig. 13):</b> Across <i>B</i>=5\u219225 MHz, TF-MAPPO maintains '
         '0.908\u21920.868 s latency vs. Greedy-EDF\'s 1.200\u21921.026 s. As \u03bb<sub><i>a</i></sub> surges from '
         '0.15 to 0.55, Greedy-EDF climbs steeply from 0.704 s to 1.184 s due to queue congestion, while TF-MAPPO holds '
         '0.807\u21920.915 s. At low 10 dBm IoT TX power, Greedy-EDF spikes to 1.659 s whereas TF-MAPPO repositions aerial '
@@ -1308,7 +1338,7 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
         styles["Bullet"]
     ))
     block7.append(Paragraph(
-        '\u2022 <b>Task Payload Sweep (Fig. 13, 0.5\u21922.0 Mb):</b> As task size quadruples, TF-MAPPO holds latency within '
+        '\u2022 <b>Task Payload Sweep (Fig. 14, 0.5\u21922.0 Mb):</b> As task size quadruples, TF-MAPPO holds latency within '
         '0.838\u21920.947 s and energy within 428.7\u2192441.5 kJ (preserving 81.2%\u219277.6% deadlines), substantially '
         'outperforming Greedy-EDF (0.842\u21921.385 s, 57.4% at 2 Mb) and Random Feasible (1.008\u21921.396 s).',
         styles["Bullet"]
