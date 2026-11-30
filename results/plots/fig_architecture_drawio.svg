@@ -1,376 +1,372 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="625" viewBox="0 0 1140 625" font-family="Liberation Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="555" viewBox="0 0 920 555" font-family="Liberation Sans, Arial, sans-serif">
   <defs>
-    <marker id="arrBlue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#1D4ED8"/>
+    <marker id="arrGreenS" markerWidth="7" markerHeight="6" refX="1" refY="3" orient="auto">
+      <polygon points="7 0, 0 3, 7 6" fill="#5D8736"/>
     </marker>
-    <marker id="arrDark" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#334155"/>
+    <marker id="arrGreenE" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#5D8736"/>
     </marker>
-    <marker id="arrOrange" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#C2410C"/>
+    <marker id="arrRedS" markerWidth="7" markerHeight="6" refX="1" refY="3" orient="auto">
+      <polygon points="7 0, 0 3, 7 6" fill="#B91C1C"/>
     </marker>
-    <marker id="arrPurple" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#6D28D9"/>
+    <marker id="arrRedE" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#B91C1C"/>
     </marker>
-    <marker id="arrAmber" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#B45309"/>
+    <marker id="arrTealE" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#0F766E"/>
     </marker>
-    <marker id="arrTeal" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0 0, 9 3.5, 0 7" fill="#0F766E"/>
+    <marker id="arrTealS" markerWidth="7" markerHeight="6" refX="1" refY="3" orient="auto">
+      <polygon points="7 0, 0 3, 7 6" fill="#0F766E"/>
     </marker>
-    <marker id="arrTealBoth" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#0284C7"/>
+    <marker id="arrPathTri" markerWidth="11" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <polygon points="0 0, 11 4.5, 0 9" fill="#0284C7"/>
     </marker>
   </defs>
 
-  <rect width="1140" height="625" fill="#FFFFFF"/>
+  <!-- Pure White Background -->
+  <rect width="920" height="555" fill="#FFFFFF"/>
 
   <!-- ========================================================= -->
-  <!-- TIER 1: CONTROL, CLUSTERING & TRUST AUTHORITY PLANE       -->
+  <!-- TOP-LEFT MINIMALIST ICON LEGEND                           -->
   <!-- ========================================================= -->
-  <rect x="18" y="14" width="1104" height="110" rx="8" fill="#FFFBF2" stroke="#D97706" stroke-width="1.6" stroke-dasharray="7,4"/>
-  <rect x="30" y="5" width="470" height="20" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
-  <text x="40" y="19" font-size="11" font-weight="bold" fill="#92400E">TIER 1 — OFFLINE PLANNING, CTDE TRAINING &amp; TRUST AUTHORITY</text>
-
-  <!-- Box 1A: K-means++ Planner -->
-  <rect x="32" y="36" width="326" height="76" rx="6" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.6"/>
-  <g transform="translate(42,50) scale(1.0000,1.0000)">
-      <circle cx="15" cy="17" r="9.5" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="3,2"/>
-      <circle cx="34" cy="18" r="9.5" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="3,2"/>
-      <circle cx="24" cy="33" r="9.5" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="3,2"/>
-      <circle cx="15" cy="17" r="2.8" fill="#6D28D9"/>
-      <circle cx="34" cy="18" r="2.8" fill="#6D28D9"/>
-      <circle cx="24" cy="33" r="2.8" fill="#6D28D9"/>
+  <g>
+    <line x1="10" y1="36" x2="62" y2="36" stroke="#5D8736" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <g transform="translate(23,23) scale(0.6500,0.6500)">
+      <path d="M20 2 L24.5 5.2 L30 4.5 L31.8 9.8 L36.8 12.2 L35.5 17.6 L38.5 22 L34.5 25.8 L35.5 31.2 L30.2 32.5 L27.5 37.2 L22.2 35.5 L18 38.8 L14.2 34.8 L8.8 35.8 L7.5 30.5 L2.8 27.8 L4.5 22.5 L1.5 18 L5.5 14.2 L4.5 8.8 L9.8 7.5 L12.5 2.8 L17.8 4.5 Z"
+            fill="#2E9E5B" stroke="#1E7B43" stroke-width="1"/>
+      <polyline points="12.5,20.5 17.5,25.5 28,14.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-  <text x="100" y="56" font-size="12.5" font-weight="bold" fill="#4C1D95">Pre-Deployment K-Means++ Planner</text>
-  <text x="100" y="74" font-size="11" fill="#374151">• Partition N=100 IoT nodes (20 restarts)</text>
-  <text x="100" y="90" font-size="11" fill="#374151">• Select C_geo = 6 (R_plan = 250 m)</text>
-  <text x="100" y="105" font-size="10.5" font-style="italic" fill="#5B21B6">Provides non-exclusive navigation targets {z_c}</text>
+    <text x="72" y="40" font-size="13.5" font-weight="bold" fill="#4D7C0F">Task Offloading</text>
 
-  <!-- Box 1B: Centralized CTDE Critic -->
-  <rect x="394" y="36" width="346" height="76" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
-  <g transform="translate(405,52) scale(1.0000,1.0000)">
-      <line x1="10" y1="10" x2="26" y2="8" stroke="#C2410C" stroke-width="1.6" opacity="0.65"/>
-      <line x1="10" y1="10" x2="26" y2="22" stroke="#C2410C" stroke-width="1.6" opacity="0.65"/>
-      <line x1="10" y1="34" x2="26" y2="22" stroke="#C2410C" stroke-width="1.6" opacity="0.65"/>
-      <line x1="10" y1="34" x2="26" y2="36" stroke="#C2410C" stroke-width="1.6" opacity="0.65"/>
-      <line x1="26" y1="8" x2="42" y2="22" stroke="#C2410C" stroke-width="1.8" opacity="0.75"/>
-      <line x1="26" y1="22" x2="42" y2="22" stroke="#C2410C" stroke-width="1.8" opacity="0.75"/>
-      <line x1="26" y1="36" x2="42" y2="22" stroke="#C2410C" stroke-width="1.8" opacity="0.75"/>
-      <circle cx="10" cy="10" r="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
-      <circle cx="10" cy="34" r="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
-      <circle cx="26" cy="8" r="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
-      <circle cx="26" cy="22" r="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
-      <circle cx="26" cy="36" r="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
-      <circle cx="42" cy="22" r="4.5" fill="#C2410C" stroke="#C2410C" stroke-width="2"/>
+    <line x1="10" y1="74" x2="62" y2="74" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <g transform="translate(24,62) scale(0.6000,0.6000)">
+      <circle cx="20" cy="20" r="16" fill="#C9342D" stroke="#991B1B" stroke-width="1.5"/>
+      <line x1="13" y1="13" x2="27" y2="27" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+      <line x1="27" y1="13" x2="13" y2="27" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
     </g>
-  <text x="466" y="56" font-size="12.5" font-weight="bold" fill="#9A3412">Centralized Critic &amp; CTDE Trainer</text>
-  <text x="466" y="74" font-size="11" fill="#374151">• Global State s(t) → 512-d Critic V_φ(s)</text>
-  <text x="466" y="90" font-size="11" fill="#374151">• Computes GAE &amp; Clipped PPO updates</text>
-  <text x="466" y="105" font-size="10.5" font-style="italic" fill="#9A3412">(Used during training only; disabled in flight)</text>
+    <text x="72" y="78" font-size="13.5" font-weight="bold" fill="#B91C1C">Fault / Blocked Link</text>
 
-  <!-- Box 1C: Trusted Ground Controller -->
-  <rect x="776" y="36" width="332" height="76" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
-  <g transform="translate(788,48) scale(0.9583,0.9286)">
-      <circle cx="24" cy="11" r="3.5" fill="#B45309"/>
-      <path d="M16 17 A11 11 0 0 1 16 5 M32 5 A11 11 0 0 1 32 17" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M11 21 A17 17 0 0 1 11 1 M37 1 A17 17 0 0 1 37 21" fill="none" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
-      <polygon points="24,15 13,52 35,52" fill="none" stroke="#B45309" stroke-width="2.8" stroke-linejoin="round"/>
-      <line x1="17" y1="34" x2="31" y2="34" stroke="#B45309" stroke-width="2.2"/>
-      <line x1="15" y1="43" x2="33" y2="43" stroke="#B45309" stroke-width="2.2"/>
-      <line x1="8" y1="52" x2="40" y2="52" stroke="#B45309" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="10" y1="112" x2="62" y2="112" stroke="#1E3A5F" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <g transform="translate(26,98) scale(0.6111,0.6250)">
+      <path d="M18 3 L32 8.5 V20 C32 29 25.5 34.5 18 38 C10.5 34.5 4 29 4 20 V8.5 Z" fill="#1E3A5F" stroke="#0F172A" stroke-width="1.4"/>
+      <polyline points="11.5,20.5 16,25 25,15.5" fill="none" stroke="#38BDF8" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-  <text x="844" y="56" font-size="12.5" font-weight="bold" fill="#78350F">Trusted Ground Controller (CA)</text>
-  <text x="844" y="74" font-size="11" fill="#374151">• Signed Certificates τ_m(t) ∈ {0, 1} (400 slots)</text>
-  <text x="844" y="90" font-size="11" fill="#374151">• Hardware Fault Status φ_m(t) ∈ {0, 1}</text>
-  <text x="844" y="105" font-size="11" font-weight="bold" fill="#92400E">• Decoupled Eligibility: e_m(t) = τ_m(t) · φ_m(t)</text>
+    <text x="72" y="116" font-size="13.5" font-weight="bold" fill="#1E3A5F">U2U Safety Link</text>
+
+    <line x1="10" y1="150" x2="62" y2="150" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <g transform="translate(24,138) scale(0.6000,0.6000)">
+      <circle cx="20" cy="20" r="16" fill="#0F766E" stroke="#115E59" stroke-width="1.4"/>
+      <path d="M12 24 C12 16 20 14 27 16" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+      <polygon points="29,16.5 22.5,11.5 23.5,20" fill="#FFFFFF"/>
+      <circle cx="12" cy="26" r="2.6" fill="#FFFFFF"/>
+    </g>
+    <text x="72" y="154" font-size="13.5" font-weight="bold" fill="#0F766E">Cluster Recovery</text>
+  </g>
 
   <!-- ========================================================= -->
-  <!-- TIER 2: AERIAL MEC LAYER (M = 5 ROTARY-WING UAVs)         -->
+  <!-- PATH OF FLIGHT CURVE (Gray Dotted + Blue Triangle Arrows) -->
   <!-- ========================================================= -->
-  <rect x="18" y="168" width="1104" height="202" rx="8" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="7,4"/>
-
-  <!-- UAV-1 Card (Eligible) -->
-  <rect x="30" y="196" width="302" height="160" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
-  <g transform="translate(42,204) scale(0.9688,0.9524)">
-      <line x1="12" y1="10" x2="52" y2="30" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="52" y1="10" x2="12" y2="30" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round"/>
-      <ellipse cx="12" cy="9" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <ellipse cx="52" cy="9" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <ellipse cx="12" cy="31" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <ellipse cx="52" cy="31" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <rect x="23" y="13" width="18" height="14" rx="4" fill="#1D4ED8"/>
-      <circle cx="32" cy="20" r="3" fill="#FFFFFF"/>
-    </g>
-  <g transform="translate(286,204) scale(0.8500,0.8261)">
-      <path d="M20 3 L35 9 V22 C35 32 28 39 20 43 C12 39 5 32 5 22 V9 Z" fill="#ECFDF5" stroke="#047857" stroke-width="2.6"/>
-      <polyline points="13,22 18,27 28,16" fill="none" stroke="#047857" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-  <text x="112" y="219" font-size="13" font-weight="bold" fill="#1E3A8A">UAV-1 (Active &amp; Trusted)</text>
-  <text x="112" y="236" font-size="11" font-weight="bold" fill="#047857">τ₁ = 1, φ₁ = 1  ⇒  Eligible (e₁ = 1)</text>
-  <rect x="42" y="250" width="278" height="28" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
-  <text x="181" y="268" text-anchor="middle" font-size="10.5" fill="#1E293B">256-d Shared Actor (Target, Move, CPU, Admit, Link)</text>
-  <rect x="42" y="284" width="134" height="30" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
-  <text x="109" y="303" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E40AF">Action Mask M₁(t)</text>
-  <rect x="186" y="284" width="134" height="30" rx="4" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.2"/>
-  <text x="253" y="303" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">CPU Queue Q₁(t)</text>
-  <text x="181" y="336" text-anchor="middle" font-size="10" fill="#334155">Links ≤ K_comm = 8 | EDF | Batt ≥ 500 J</text>
-
-  <!-- UAV-2 Card (Faulted / Cert Expired) -->
-  <rect x="412" y="196" width="308" height="160" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
-  <g transform="translate(424,204) scale(0.9688,0.9524)">
-      <line x1="12" y1="10" x2="52" y2="30" stroke="#B91C1C" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="52" y1="10" x2="12" y2="30" stroke="#B91C1C" stroke-width="3.2" stroke-linecap="round"/>
-      <ellipse cx="12" cy="9" rx="10" ry="3.2" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
-      <ellipse cx="52" cy="9" rx="10" ry="3.2" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
-      <ellipse cx="12" cy="31" rx="10" ry="3.2" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
-      <ellipse cx="52" cy="31" rx="10" ry="3.2" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
-      <rect x="23" y="13" width="18" height="14" rx="4" fill="#B91C1C"/>
-      <circle cx="32" cy="20" r="3" fill="#FFFFFF"/>
-    </g>
-  <circle cx="694" cy="222" r="15" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
-  <line x1="687" y1="215" x2="701" y2="229" stroke="#B91C1C" stroke-width="2.8" stroke-linecap="round"/>
-  <line x1="701" y1="215" x2="687" y2="229" stroke="#B91C1C" stroke-width="2.8" stroke-linecap="round"/>
-  <text x="494" y="219" font-size="13" font-weight="bold" fill="#991B1B">UAV-2 (Fault / Cert Expiry)</text>
-  <text x="494" y="236" font-size="11" font-weight="bold" fill="#B91C1C">τ₂ = 0 or φ₂ = 0  ⇒  e₂ = 0</text>
-  <rect x="424" y="250" width="284" height="28" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
-  <text x="566" y="268" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991B1B">Mask Sets Offload Slots to 0 (Blocked = 0)</text>
-  <rect x="424" y="284" width="284" height="30" rx="4" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.2"/>
-  <text x="566" y="303" text-anchor="middle" font-size="10" fill="#7F1D1D">Queue Q₂ Finishes Only If φ₂=1 (Cert Expiry)</text>
-  <text x="566" y="336" text-anchor="middle" font-size="10" fill="#7F1D1D">New IoT Requests Redirected to Neighbors</text>
-
-  <!-- UAV-m Card (Eligible Neighbor) -->
-  <rect x="800" y="196" width="310" height="160" rx="7" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
-  <g transform="translate(812,204) scale(0.9688,0.9524)">
-      <line x1="12" y1="10" x2="52" y2="30" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round"/>
-      <line x1="52" y1="10" x2="12" y2="30" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round"/>
-      <ellipse cx="12" cy="9" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <ellipse cx="52" cy="9" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <ellipse cx="12" cy="31" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <ellipse cx="52" cy="31" rx="10" ry="3.2" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>
-      <rect x="23" y="13" width="18" height="14" rx="4" fill="#1D4ED8"/>
-      <circle cx="32" cy="20" r="3" fill="#FFFFFF"/>
-    </g>
-  <g transform="translate(1064,204) scale(0.8500,0.8261)">
-      <path d="M20 3 L35 9 V22 C35 32 28 39 20 43 C12 39 5 32 5 22 V9 Z" fill="#ECFDF5" stroke="#047857" stroke-width="2.6"/>
-      <polyline points="13,22 18,27 28,16" fill="none" stroke="#047857" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-  <text x="878" y="219" font-size="13" font-weight="bold" fill="#1E3A8A">UAV-m (Eligible Neighbor)</text>
-  <text x="878" y="236" font-size="10.2" font-weight="bold" fill="#047857">τ_m = 1, φ_m = 1 ⇒ Eligible (e_m = 1)</text>
-  <rect x="812" y="250" width="286" height="28" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
-  <text x="955" y="268" text-anchor="middle" font-size="10.5" fill="#1E293B">256-d Shared Actor (Absorbs Rerouted Tasks)</text>
-  <rect x="812" y="284" width="138" height="30" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.2"/>
-  <text x="881" y="303" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E40AF">Action Mask M_m(t)</text>
-  <rect x="960" y="284" width="138" height="30" rx="4" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.2"/>
-  <text x="1029" y="303" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">CPU Queue Q_m(t)</text>
-  <text x="955" y="336" text-anchor="middle" font-size="10" fill="#334155">Coverage R_srv = 280 m | Cross-Cluster Offloading</text>
-
-  <!-- U2U Coordination Links between UAVs -->
-  <line x1="332" y1="278" x2="410" y2="278" stroke="#0284C7" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arrTealBoth)"/>
-  <line x1="720" y1="278" x2="798" y2="278" stroke="#0284C7" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arrTealBoth)"/>
-  <rect x="339" y="248" width="66" height="20" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
-  <text x="372" y="262" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#0369A1">U2U / d_safe</text>
-  <rect x="727" y="248" width="66" height="20" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
-  <text x="760" y="262" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#0369A1">U2U / d_safe</text>
+  <path d="M 845 78 Q 715 44 590 46 Q 435 42 290 36" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-dasharray="3,4" marker-end="url(#arrPathTri)"/>
+  <polygon points="846,72 831,77 844,86" fill="#0284C7"/>
+  <text x="845" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#6B7280">Start Point</text>
+  <text x="275" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#6B7280">End Point</text>
+  <text x="435" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#6B7280">Path of Flight</text>
 
   <!-- ========================================================= -->
-  <!-- TIER 3: GROUND IoT SENSING LAYER (CLUSTERS & DEVICES)     -->
+  <!-- MULTI-UAV MESH DASHED U2U CONNECTIONS                     -->
   <!-- ========================================================= -->
-  <rect x="18" y="424" width="1104" height="154" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6" stroke-dasharray="7,4"/>
+  <!-- 5 UAV centers:
+       UAV-1 (top lead):    (575, 58)
+       UAV-2 (upper left):  (395, 138)
+       UAV-3 (mid right):   (665, 198)
+       UAV-4 (lower left):  (350, 248)  [Valid]
+       UAV-5 (lower mid):   (515, 258)  [Faulted / Expired]
+  -->
+  <line x1="540" y1="68" x2="425" y2="128" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <line x1="595" y1="78" x2="655" y2="178" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <line x1="565" y1="82" x2="520" y2="238" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <line x1="418" y1="154" x2="632" y2="196" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <line x1="388" y1="162" x2="358" y2="225" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <line x1="418" y1="158" x2="495" y2="238" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <line x1="388" y1="252" x2="480" y2="260" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <line x1="548" y1="252" x2="642" y2="212" stroke="#1E3A5F" stroke-width="2.0" stroke-dasharray="5,3"/>
 
-  <!-- Cluster 1 -->
-  <rect x="30" y="454" width="302" height="110" rx="44" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="5,3"/>
-  <text x="181" y="473" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">Cluster 1 (Centroid z₁ ★)</text>
-  <g transform="translate(62,484) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(132,492) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(202,484) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(266,490) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <text x="181" y="541" text-anchor="middle" font-size="10.2" fill="#374151">IoT Devices (0.25 GHz MCU, 20 dBm TX)</text>
-  <text x="181" y="555" text-anchor="middle" font-size="10" fill="#15803D">Routine + Bursty Event Tasks (0.4–1.8 Mb)</text>
-
-  <!-- Cluster 2 -->
-  <rect x="412" y="454" width="308" height="110" rx="44" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="5,3"/>
-  <text x="566" y="473" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">Cluster 2 (Centroid z₂ ★)</text>
-  <g transform="translate(448,486) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(516,492) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#0F766E"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#0F766E" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#0F766E" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#0F766E" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#0F766E" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(584,486) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#0F766E"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#0F766E" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#0F766E" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#0F766E" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#0F766E" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(646,492) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <text x="566" y="541" text-anchor="middle" font-size="10.2" fill="#374151">Devices near faulted UAV-2 are NOT trapped</text>
-  <text x="566" y="555" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E">Reassigned over A2G links to eligible UAV-m</text>
-
-  <!-- Cluster C -->
-  <rect x="800" y="454" width="310" height="110" rx="44" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="5,3"/>
-  <text x="955" y="473" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">Cluster C (Centroid z_C ★)</text>
-  <g transform="translate(834,486) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(902,492) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(970,486) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <g transform="translate(1034,492) scale(0.9444,0.9444)">
-      <rect x="10" y="13" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
-      <rect x="14" y="17" width="8" height="8" rx="1" fill="#15803D"/>
-      <line x1="6" y1="18" x2="10" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="6" y1="24" x2="10" y2="24" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="18" x2="30" y2="18" stroke="#15803D" stroke-width="2"/>
-      <line x1="26" y1="24" x2="30" y2="24" stroke="#15803D" stroke-width="2"/>
-      <path d="M12 9 A9 9 0 0 1 24 9" fill="none" stroke="#15803D" stroke-width="2.0" stroke-linecap="round"/>
-      <path d="M9 6 A13 13 0 0 1 27 6" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
-  <text x="955" y="541" text-anchor="middle" font-size="10.2" fill="#374151">Deadline Range δ_j = 0.8–2.2 s</text>
-  <text x="955" y="555" text-anchor="middle" font-size="10" fill="#15803D">Reachable within R_srv = 280 m</text>
+  <!-- Mesh label centered cleanly inside fleet triangle -->
+  <rect x="462" y="138" width="102" height="36" rx="4" fill="#FFFFFF" opacity="0.97"/>
+  <text x="513" y="153" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1E3A5F">Multi-UAV</text>
+  <text x="513" y="169" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1E3A5F">MEC Mesh</text>
 
   <!-- ========================================================= -->
-  <!-- INTER-TIER ARROWS (Drawn cleanly before Tier 2/3 badges)  -->
+  <!-- CLUSTER OVAL BOUNDARIES ON GROUND (K-MEANS++ REGIONS)     -->
   <!-- ========================================================= -->
-  <!-- Top-Left K-Means++ -> UAV-1 -->
-  <line x1="181" y1="112" x2="181" y2="193" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arrPurple)"/>
-  <rect x="113" y="132" width="136" height="18" rx="4" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="0.9"/>
-  <text x="181" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#5B21B6">Nav Landmarks {z_c}</text>
+  <!-- Cluster 1 (Left) -->
+  <ellipse cx="222" cy="430" rx="188" ry="102" transform="rotate(-8 222 430)" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+  <text x="72" y="452" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B21B6">Cluster 1</text>
+  <text x="72" y="468" text-anchor="middle" font-size="12" fill="#6D28D9">(Nav Target)</text>
 
-  <!-- Top-Center Critic <-> UAVs -->
-  <line x1="566" y1="112" x2="566" y2="193" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrOrange)"/>
-  <rect x="465" y="132" width="202" height="18" rx="4" fill="#FFFFFF" stroke="#FED7AA" stroke-width="0.9"/>
-  <text x="566" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#9A3412">Global State &amp; Policy Gradients</text>
+  <!-- Cluster 2 (Middle-Right Fault Zone) -->
+  <ellipse cx="672" cy="456" rx="196" ry="82" transform="rotate(3 672 456)" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-dasharray="3,2.5"/>
+  <text x="840" y="445" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B21B6">Cluster 2</text>
+  <text x="840" y="461" text-anchor="middle" font-size="12" fill="#6D28D9">(Cross-Offload)</text>
 
-  <!-- Top-Right Trust CA -> UAVs -->
-  <line x1="955" y1="112" x2="955" y2="193" stroke="#B45309" stroke-width="1.8" marker-end="url(#arrAmber)"/>
-  <rect x="865" y="132" width="180" height="18" rx="4" fill="#FFFFFF" stroke="#FDE68A" stroke-width="0.9"/>
-  <text x="955" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400E">Certs τ_m(t) &amp; Faults φ_m(t)</text>
+  <!-- ========================================================= -->
+  <!-- GROUND STATION / TRUST CA & CONTROL LINK                  -->
+  <!-- ========================================================= -->
+  <g transform="translate(804,188) scale(1.0312,1.0278)">
+      <circle cx="32" cy="16" r="4.2" fill="#374151"/>
+      <path d="M21 24 A14 14 0 0 1 21 8 M43 8 A14 14 0 0 1 43 24" fill="none" stroke="#374151" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M14 29 A22 22 0 0 1 14 3 M50 3 A22 22 0 0 1 50 29" fill="none" stroke="#374151" stroke-width="2.6" stroke-linecap="round"/>
+      <polygon points="32,21 17,64 47,64" fill="none" stroke="#374151" stroke-width="3.6" stroke-linejoin="round"/>
+      <line x1="23" y1="40" x2="41" y2="40" stroke="#374151" stroke-width="2.6"/>
+      <line x1="20" y1="52" x2="44" y2="52" stroke="#374151" stroke-width="2.6"/>
+      <line x1="24" y1="40" x2="44" y2="52" stroke="#374151" stroke-width="2.0"/>
+      <line x1="40" y1="40" x2="20" y2="52" stroke="#374151" stroke-width="2.0"/>
+      <line x1="11" y1="64" x2="53" y2="64" stroke="#374151" stroke-width="3.8" stroke-linecap="round"/>
+    </g>
+  <text x="837" y="278" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E293B">Ground Station</text>
+  <text x="837" y="294" text-anchor="middle" font-size="12" font-weight="bold" fill="#B45309">(Trust CA)</text>
 
-  <!-- Cluster 1 -> UAV-1 A2G Upload -->
-  <line x1="181" y1="454" x2="181" y2="359" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
-  <rect x="100" y="388" width="162" height="20" rx="4" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="181" y="402" text-anchor="middle" font-size="10" font-weight="bold" fill="#1D4ED8">A2G LoS Uplinks (≤ K_comm)</text>
+  <!-- Link Ground Station <-> Lead UAV -->
+  <line x1="616" y1="74" x2="812" y2="194" stroke="#5D8736" stroke-width="2.2" stroke-dasharray="5,3" marker-start="url(#arrGreenS)" marker-end="url(#arrGreenE)"/>
+  <g transform="translate(702,120) scale(0.8000,0.8000)">
+      <path d="M20 2 L24.5 5.2 L30 4.5 L31.8 9.8 L36.8 12.2 L35.5 17.6 L38.5 22 L34.5 25.8 L35.5 31.2 L30.2 32.5 L27.5 37.2 L22.2 35.5 L18 38.8 L14.2 34.8 L8.8 35.8 L7.5 30.5 L2.8 27.8 L4.5 22.5 L1.5 18 L5.5 14.2 L4.5 8.8 L9.8 7.5 L12.5 2.8 L17.8 4.5 Z"
+            fill="#2E9E5B" stroke="#1E7B43" stroke-width="1"/>
+      <polyline points="12.5,20.5 17.5,25.5 28,14.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  <text x="748" y="122" font-size="11.5" font-weight="bold" fill="#4D7C0F">Certs</text>
 
-  <!-- Cluster 2 -> UAV-2 BLOCKED -->
-  <line x1="566" y1="454" x2="566" y2="360" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,4"/>
-  <rect x="490" y="388" width="152" height="20" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
-  <text x="566" y="402" text-anchor="middle" font-size="10" font-weight="bold" fill="#B91C1C">Offload Blocked (e₂ = 0)</text>
+  <!-- ========================================================= -->
+  <!-- A2G WIRELESS LINKS + ICON BADGES (DEVICES <-> UAVs)       -->
+  <!-- ========================================================= -->
+  <!-- Cluster 1 IoT-1 (155,365) <-> UAV-4 (350,248) [Valid Offload] -->
+  <line x1="176" y1="366" x2="322" y2="268" stroke="#5D8736" stroke-width="2.3" stroke-dasharray="5,3" marker-start="url(#arrGreenS)" marker-end="url(#arrGreenE)"/>
+  <g transform="translate(232,300) scale(0.8000,0.8000)">
+      <path d="M20 2 L24.5 5.2 L30 4.5 L31.8 9.8 L36.8 12.2 L35.5 17.6 L38.5 22 L34.5 25.8 L35.5 31.2 L30.2 32.5 L27.5 37.2 L22.2 35.5 L18 38.8 L14.2 34.8 L8.8 35.8 L7.5 30.5 L2.8 27.8 L4.5 22.5 L1.5 18 L5.5 14.2 L4.5 8.8 L9.8 7.5 L12.5 2.8 L17.8 4.5 Z"
+            fill="#2E9E5B" stroke="#1E7B43" stroke-width="1"/>
+      <polyline points="12.5,20.5 17.5,25.5 28,14.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
 
-  <!-- Cluster 2 -> UAV-m CROSS-CLUSTER REROUTING -->
-  <path d="M 650 454 L 650 398 L 866 398 L 866 359" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrTeal)"/>
-  <rect x="668" y="388" width="176" height="20" rx="4" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
-  <text x="756" y="402" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F766E">Cross-Cluster Recovery Link</text>
+  <!-- Cluster 1 IoT-2 (345,420) <-> UAV-4 (350,248) [Valid Offload] -->
+  <line x1="348" y1="398" x2="350" y2="282" stroke="#5D8736" stroke-width="2.3" stroke-dasharray="5,3" marker-start="url(#arrGreenS)" marker-end="url(#arrGreenE)"/>
+  <g transform="translate(333,326) scale(0.8000,0.8000)">
+      <path d="M20 2 L24.5 5.2 L30 4.5 L31.8 9.8 L36.8 12.2 L35.5 17.6 L38.5 22 L34.5 25.8 L35.5 31.2 L30.2 32.5 L27.5 37.2 L22.2 35.5 L18 38.8 L14.2 34.8 L8.8 35.8 L7.5 30.5 L2.8 27.8 L4.5 22.5 L1.5 18 L5.5 14.2 L4.5 8.8 L9.8 7.5 L12.5 2.8 L17.8 4.5 Z"
+            fill="#2E9E5B" stroke="#1E7B43" stroke-width="1"/>
+      <polyline points="12.5,20.5 17.5,25.5 28,14.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
 
-  <!-- Cluster C -> UAV-m A2G Upload -->
-  <line x1="955" y1="454" x2="955" y2="359" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
-  <rect x="886" y="388" width="138" height="20" rx="4" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="955" y="402" text-anchor="middle" font-size="10" font-weight="bold" fill="#1D4ED8">A2G LoS Uplinks</text>
+  <!-- Cluster 2 IoT-3 (542,425) <-> UAV-5 Faulted (515,258) [Blocked Link] -->
+  <line x1="538" y1="402" x2="518" y2="286" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="5,3" marker-start="url(#arrRedS)" marker-end="url(#arrRedE)"/>
+  <g transform="translate(513,334) scale(0.7500,0.7500)">
+      <circle cx="20" cy="20" r="16" fill="#C9342D" stroke="#991B1B" stroke-width="1.5"/>
+      <line x1="13" y1="13" x2="27" y2="27" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+      <line x1="27" y1="13" x2="13" y2="27" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
 
-  <!-- Crisp Top-Border Badges on Tier 2 & Tier 3 (Zero arrow crossings!) -->
-  <rect x="275" y="158" width="225" height="20" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.1"/>
-  <text x="387.5" y="172" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E3A8A">TIER 2 — AERIAL MEC LAYER (M = 5 UAVs)</text>
+  <!-- Cluster 2 IoT-4 (708,425) <-> UAV-3 Healthy Neighbor (665,198) [Cross-Cluster Recovery] -->
+  <line x1="704" y1="398" x2="668" y2="230" stroke="#0F766E" stroke-width="2.3" stroke-dasharray="5,3" marker-start="url(#arrTealS)" marker-end="url(#arrTealE)"/>
+  <g transform="translate(670,302) scale(0.8000,0.8000)">
+      <path d="M20 2 L24.5 5.2 L30 4.5 L31.8 9.8 L36.8 12.2 L35.5 17.6 L38.5 22 L34.5 25.8 L35.5 31.2 L30.2 32.5 L27.5 37.2 L22.2 35.5 L18 38.8 L14.2 34.8 L8.8 35.8 L7.5 30.5 L2.8 27.8 L4.5 22.5 L1.5 18 L5.5 14.2 L4.5 8.8 L9.8 7.5 L12.5 2.8 L17.8 4.5 Z"
+            fill="#2E9E5B" stroke="#1E7B43" stroke-width="1"/>
+      <polyline points="12.5,20.5 17.5,25.5 28,14.5" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
 
-  <rect x="275" y="414" width="246" height="20" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="1.1"/>
-  <text x="398" y="428" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14532D">TIER 3 — GROUND IoT LAYER (N = 100, C = 6)</text>
+  <!-- Cluster 2 IoT-3 (542,425) -> UAV-3 Neighbor Reroute -->
+  <line x1="564" y1="406" x2="650" y2="228" stroke="#0F766E" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arrTealE)"/>
+  <g transform="translate(592,314) scale(0.7000,0.7000)">
+      <circle cx="20" cy="20" r="16" fill="#0F766E" stroke="#115E59" stroke-width="1.4"/>
+      <path d="M12 24 C12 16 20 14 27 16" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+      <polygon points="29,16.5 22.5,11.5 23.5,20" fill="#FFFFFF"/>
+      <circle cx="12" cy="26" r="2.6" fill="#FFFFFF"/>
+    </g>
 
-  <!-- Bottom Legend Bar -->
-  <rect x="18" y="586" width="1104" height="28" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
-  <line x1="36" y1="600" x2="64" y2="600" stroke="#1D4ED8" stroke-width="2.4"/>
-  <text x="72" y="604" font-size="10.2" fill="#1E293B">A2G Wireless Uplink</text>
-  <line x1="205" y1="600" x2="233" y2="600" stroke="#0F766E" stroke-width="2.4"/>
-  <text x="241" y="604" font-size="10.2" fill="#1E293B">Cross-Cluster / Fault Rerouting</text>
-  <line x1="425" y1="600" x2="453" y2="600" stroke="#0284C7" stroke-width="2.0" stroke-dasharray="4,3"/>
-  <text x="461" y="604" font-size="10.2" fill="#1E293B">U2U Control &amp; Safety Link</text>
-  <line x1="628" y1="600" x2="656" y2="600" stroke="#C2410C" stroke-width="2.0" stroke-dasharray="5,3"/>
-  <text x="664" y="604" font-size="10.2" fill="#1E293B">Offline CTDE Critic Feedback</text>
-  <line x1="844" y1="600" x2="872" y2="600" stroke="#B45309" stroke-width="2.0"/>
-  <text x="880" y="604" font-size="10.2" fill="#1E293B">Cert τ_m(t) &amp; Fault φ_m(t) Signals</text>
+  <!-- ========================================================= -->
+  <!-- SILHOUETTE DRONE ICONS (DRAWN ON TOP OF LINKS)            -->
+  <!-- ========================================================= -->
+  <g transform="translate(535,34) scale(0.8000,0.8000)">
+      <!-- Rotors -->
+      <ellipse cx="18" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="82" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="26" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <ellipse cx="74" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <!-- Motor posts -->
+      <rect x="16" y="14" width="4" height="6" fill="#18181B"/>
+      <rect x="80" y="14" width="4" height="6" fill="#18181B"/>
+      <!-- Main crossbar & body -->
+      <path d="M16 19 L38 22 L62 22 L84 19 L84 22 L63 26 L37 26 L16 22 Z" fill="#18181B"/>
+      <rect x="37" y="19" width="26" height="9" rx="3" fill="#18181B"/>
+      <!-- Edge server / gimbal payload -->
+      <circle cx="50" cy="33" r="5" fill="#18181B"/>
+      <rect x="46" y="27" width="8" height="4" fill="#18181B"/>
+      <!-- Landing skids -->
+      <path d="M39 28 L31 48 L34 49 L42 28 Z" fill="#18181B"/>
+      <path d="M61 28 L69 48 L66 49 L58 28 Z" fill="#18181B"/>
+      <line x1="27" y1="49" x2="38" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="62" y1="49" x2="73" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  <g transform="translate(355,114) scale(0.8000,0.8000)">
+      <!-- Rotors -->
+      <ellipse cx="18" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="82" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="26" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <ellipse cx="74" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <!-- Motor posts -->
+      <rect x="16" y="14" width="4" height="6" fill="#18181B"/>
+      <rect x="80" y="14" width="4" height="6" fill="#18181B"/>
+      <!-- Main crossbar & body -->
+      <path d="M16 19 L38 22 L62 22 L84 19 L84 22 L63 26 L37 26 L16 22 Z" fill="#18181B"/>
+      <rect x="37" y="19" width="26" height="9" rx="3" fill="#18181B"/>
+      <!-- Edge server / gimbal payload -->
+      <circle cx="50" cy="33" r="5" fill="#18181B"/>
+      <rect x="46" y="27" width="8" height="4" fill="#18181B"/>
+      <!-- Landing skids -->
+      <path d="M39 28 L31 48 L34 49 L42 28 Z" fill="#18181B"/>
+      <path d="M61 28 L69 48 L66 49 L58 28 Z" fill="#18181B"/>
+      <line x1="27" y1="49" x2="38" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="62" y1="49" x2="73" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  <g transform="translate(625,174) scale(0.8000,0.8000)">
+      <!-- Rotors -->
+      <ellipse cx="18" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="82" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="26" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <ellipse cx="74" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <!-- Motor posts -->
+      <rect x="16" y="14" width="4" height="6" fill="#18181B"/>
+      <rect x="80" y="14" width="4" height="6" fill="#18181B"/>
+      <!-- Main crossbar & body -->
+      <path d="M16 19 L38 22 L62 22 L84 19 L84 22 L63 26 L37 26 L16 22 Z" fill="#18181B"/>
+      <rect x="37" y="19" width="26" height="9" rx="3" fill="#18181B"/>
+      <!-- Edge server / gimbal payload -->
+      <circle cx="50" cy="33" r="5" fill="#18181B"/>
+      <rect x="46" y="27" width="8" height="4" fill="#18181B"/>
+      <!-- Landing skids -->
+      <path d="M39 28 L31 48 L34 49 L42 28 Z" fill="#18181B"/>
+      <path d="M61 28 L69 48 L66 49 L58 28 Z" fill="#18181B"/>
+      <line x1="27" y1="49" x2="38" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="62" y1="49" x2="73" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  <g transform="translate(310,224) scale(0.8000,0.8000)">
+      <!-- Rotors -->
+      <ellipse cx="18" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="82" cy="14" rx="16" ry="2.3" fill="#18181B"/>
+      <ellipse cx="26" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <ellipse cx="74" cy="24" rx="11" ry="1.8" fill="#18181B" opacity="0.85"/>
+      <!-- Motor posts -->
+      <rect x="16" y="14" width="4" height="6" fill="#18181B"/>
+      <rect x="80" y="14" width="4" height="6" fill="#18181B"/>
+      <!-- Main crossbar & body -->
+      <path d="M16 19 L38 22 L62 22 L84 19 L84 22 L63 26 L37 26 L16 22 Z" fill="#18181B"/>
+      <rect x="37" y="19" width="26" height="9" rx="3" fill="#18181B"/>
+      <!-- Edge server / gimbal payload -->
+      <circle cx="50" cy="33" r="5" fill="#18181B"/>
+      <rect x="46" y="27" width="8" height="4" fill="#18181B"/>
+      <!-- Landing skids -->
+      <path d="M39 28 L31 48 L34 49 L42 28 Z" fill="#18181B"/>
+      <path d="M61 28 L69 48 L66 49 L58 28 Z" fill="#18181B"/>
+      <line x1="27" y1="49" x2="38" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="62" y1="49" x2="73" y2="49" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  <g transform="translate(475,234) scale(0.8000,0.8000)">
+      <!-- Rotors -->
+      <ellipse cx="18" cy="14" rx="16" ry="2.3" fill="#991B1B"/>
+      <ellipse cx="82" cy="14" rx="16" ry="2.3" fill="#991B1B"/>
+      <ellipse cx="26" cy="24" rx="11" ry="1.8" fill="#991B1B" opacity="0.85"/>
+      <ellipse cx="74" cy="24" rx="11" ry="1.8" fill="#991B1B" opacity="0.85"/>
+      <!-- Motor posts -->
+      <rect x="16" y="14" width="4" height="6" fill="#991B1B"/>
+      <rect x="80" y="14" width="4" height="6" fill="#991B1B"/>
+      <!-- Main crossbar & body -->
+      <path d="M16 19 L38 22 L62 22 L84 19 L84 22 L63 26 L37 26 L16 22 Z" fill="#991B1B"/>
+      <rect x="37" y="19" width="26" height="9" rx="3" fill="#991B1B"/>
+      <!-- Edge server / gimbal payload -->
+      <circle cx="50" cy="33" r="5" fill="#991B1B"/>
+      <rect x="46" y="27" width="8" height="4" fill="#991B1B"/>
+      <!-- Landing skids -->
+      <path d="M39 28 L31 48 L34 49 L42 28 Z" fill="#991B1B"/>
+      <path d="M61 28 L69 48 L66 49 L58 28 Z" fill="#991B1B"/>
+      <line x1="27" y1="49" x2="38" y2="49" stroke="#991B1B" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="62" y1="49" x2="73" y2="49" stroke="#991B1B" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  <!-- Alert fault marker above UAV-5 -->
+  <g transform="translate(538,226) scale(0.6000,0.6000)">
+      <circle cx="20" cy="20" r="16" fill="#C9342D" stroke="#991B1B" stroke-width="1.5"/>
+      <line x1="13" y1="13" x2="27" y2="27" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+      <line x1="27" y1="13" x2="13" y2="27" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+  <rect x="472" y="283" width="84" height="16" rx="3" fill="#FFFFFF" opacity="0.92"/>
+  <text x="514" y="295" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B91C1C">Faulted UAV</text>
+
+  <!-- Safe separation shield icon between UAV-4 and UAV-5 -->
+  <g transform="translate(422,243) scale(0.6667,0.6750)">
+      <path d="M18 3 L32 8.5 V20 C32 29 25.5 34.5 18 38 C10.5 34.5 4 29 4 20 V8.5 Z" fill="#1E3A5F" stroke="#0F172A" stroke-width="1.4"/>
+      <polyline points="11.5,20.5 16,25 25,15.5" fill="none" stroke="#38BDF8" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+  <!-- ========================================================= -->
+  <!-- GROUND IoT DEVICE SILHOUETTES & LABELS                    -->
+  <!-- ========================================================= -->
+  <!-- IoT 1 -->
+  <g transform="translate(134,354) scale(0.8214,0.8125)">
+      <!-- Signal arcs -->
+      <path d="M18 14 A14 14 0 0 1 38 14" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M12 8 A22 22 0 0 1 44 8" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="28" cy="18" r="3" fill="#2563EB"/>
+      <line x1="28" y1="20" x2="28" y2="27" stroke="#2563EB" stroke-width="3"/>
+      <!-- Sensor housing -->
+      <rect x="13" y="27" width="30" height="26" rx="5" fill="#2563EB"/>
+      <rect x="20" y="34" width="16" height="12" rx="2" fill="#FFFFFF"/>
+      <rect x="23" y="37" width="10" height="6" rx="1" fill="#2563EB"/>
+      <!-- Base stand -->
+      <rect x="18" y="55" width="20" height="3.5" rx="1.5" fill="#2563EB"/>
+    </g>
+  <text x="157" y="421" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E40AF">IoT Device</text>
+
+  <!-- IoT 2 -->
+  <g transform="translate(325,404) scale(0.8214,0.8125)">
+      <!-- Signal arcs -->
+      <path d="M18 14 A14 14 0 0 1 38 14" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M12 8 A22 22 0 0 1 44 8" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="28" cy="18" r="3" fill="#2563EB"/>
+      <line x1="28" y1="20" x2="28" y2="27" stroke="#2563EB" stroke-width="3"/>
+      <!-- Sensor housing -->
+      <rect x="13" y="27" width="30" height="26" rx="5" fill="#2563EB"/>
+      <rect x="20" y="34" width="16" height="12" rx="2" fill="#FFFFFF"/>
+      <rect x="23" y="37" width="10" height="6" rx="1" fill="#2563EB"/>
+      <!-- Base stand -->
+      <rect x="18" y="55" width="20" height="3.5" rx="1.5" fill="#2563EB"/>
+    </g>
+  <text x="348" y="471" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E40AF">IoT Device</text>
+
+  <!-- IoT 3 (Near faulted UAV -> rerouted) -->
+  <g transform="translate(522,410) scale(0.8214,0.8125)">
+      <!-- Signal arcs -->
+      <path d="M18 14 A14 14 0 0 1 38 14" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M12 8 A22 22 0 0 1 44 8" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="28" cy="18" r="3" fill="#0F766E"/>
+      <line x1="28" y1="20" x2="28" y2="27" stroke="#0F766E" stroke-width="3"/>
+      <!-- Sensor housing -->
+      <rect x="13" y="27" width="30" height="26" rx="5" fill="#0F766E"/>
+      <rect x="20" y="34" width="16" height="12" rx="2" fill="#FFFFFF"/>
+      <rect x="23" y="37" width="10" height="6" rx="1" fill="#0F766E"/>
+      <!-- Base stand -->
+      <rect x="18" y="55" width="20" height="3.5" rx="1.5" fill="#0F766E"/>
+    </g>
+  <text x="545" y="477" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0F766E">IoT Device</text>
+  <text x="545" y="492" text-anchor="middle" font-size="11" fill="#0F766E">(Rerouted Task)</text>
+
+  <!-- IoT 4 -->
+  <g transform="translate(684,404) scale(0.8214,0.8125)">
+      <!-- Signal arcs -->
+      <path d="M18 14 A14 14 0 0 1 38 14" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M12 8 A22 22 0 0 1 44 8" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="28" cy="18" r="3" fill="#2563EB"/>
+      <line x1="28" y1="20" x2="28" y2="27" stroke="#2563EB" stroke-width="3"/>
+      <!-- Sensor housing -->
+      <rect x="13" y="27" width="30" height="26" rx="5" fill="#2563EB"/>
+      <rect x="20" y="34" width="16" height="12" rx="2" fill="#FFFFFF"/>
+      <rect x="23" y="37" width="10" height="6" rx="1" fill="#2563EB"/>
+      <!-- Base stand -->
+      <rect x="18" y="55" width="20" height="3.5" rx="1.5" fill="#2563EB"/>
+    </g>
+  <text x="707" y="471" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E40AF">IoT Device</text>
 </svg>
