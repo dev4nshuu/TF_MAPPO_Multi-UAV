@@ -472,11 +472,12 @@ def build_report(output_pdf="TF_MAPPO_EndSem_Report_IEEE.pdf"):
     ))
 
     story.append(make_wide_figure(
-        os.path.join(PLOT_DIR, "system_architecture_clean.png"),
-        "Fig. 1. Three-tier trust- and fault-aware multi-UAV MEC architecture. Ground IoT sensors offload delay-sensitive "
-        "tasks to mobile rotary-wing UAVs over wireless A2G links, gated by certificates (\u03c4<sub><i>m</i></sub>), fault status "
-        "(\u03c6<sub><i>m</i></sub>), and binary action masking.",
-        styles, max_w=500.0, max_h=185.0
+        os.path.join(PLOT_DIR, "fig_architecture_drawio.png"),
+        "Fig. 1. Three-tier trust- and fault-aware multi-UAV MEC architecture (authored cleanly via draw.io vector icons in "
+        "[results/plots/system_architecture.drawio]). Ground IoT sensors offload tasks to mobile rotary-wing UAVs gated by "
+        "certificates (\u03c4<sub><i>m</i></sub>), fault status (\u03c6<sub><i>m</i></sub>), and binary action masking, with "
+        "automatic cross-cluster recovery when a UAV fails.",
+        styles, max_w=510.0, max_h=280.0
     ))
 
     # ==========================================================================
